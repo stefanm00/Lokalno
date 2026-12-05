@@ -1,5 +1,6 @@
 import Product from "../models/Product.js";
 import { deleteImage } from "../utils/images.js";
+import { buildSearchRegex } from "../utils/search.js";
 
 const FIELDS = [
     "name",
@@ -27,10 +28,27 @@ const applyData = (product, req) => {
     if (req.file) product.image = `/uploads/${req.file.filename}`;
 };
 
-// Svi oglasi (dostupno i gostima)
+// Pravi uslov za bazu od parametara iz adrese (npr. ?search=med&city=cacak)
+const buildFilter = (query) => {
+    // Prihvata se samo tekst (ponovljen parametar stiže kao niz)
+    const getText = (value) => (typeof value === "string" ? value.trim().slice(0, 100) : "");
+
+    const search = getText(query.search);
+    const city = getText(query.city);
+    const category = getText(query.category);
+    const filter = {};
+
+    if (search) filter.name = buildSearchRegex(search);
+    if (city) filter.city = buildSearchRegex(city, true);
+    if (category) filter.category = category;
+
+    return filter;
+};
+
+// Svi oglasi uz pretragu i filtere (dostupno i gostima)
 export const getProducts = async (req, res) => {
     // O prodavcu se javno prikazuju samo ime i mesto
-    const products = await Product.find()
+    const products = await Product.find(buildFilter(req.query))
         .populate("seller", "name city")
         .sort({ createdAt: -1 });
 
