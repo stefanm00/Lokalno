@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 dotenv.config();
 
@@ -21,6 +22,10 @@ app.get("/", (req, res) => {
         message: "Lokalno API server is running!"
     });
 });
+
+// Obrada grešaka (mora da stoji posle svih ruta)
+app.use(notFound);
+app.use(errorHandler);
 
 // Pokretanje servera
 const startServer = async () => {
