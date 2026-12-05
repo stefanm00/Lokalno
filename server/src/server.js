@@ -5,6 +5,8 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
+import productRoutes from "./routes/productRoutes.js";
+import { uploadsDir } from "./utils/images.js";
 
 dotenv.config();
 
@@ -24,8 +26,14 @@ app.get("/", (req, res) => {
     });
 });
 
+// Slike oglasa
+app.use("/uploads", express.static(uploadsDir));
+
 // Rute za prijavu i registraciju
 app.use("/api/auth", authRoutes);
+
+// Rute za oglase
+app.use("/api/products", productRoutes);
 
 // Obrada grešaka (mora da stoji posle svih ruta)
 app.use(notFound);
@@ -37,7 +45,12 @@ const startServer = async () => {
 
     const PORT = process.env.PORT || 5000;
 
-    app.listen(PORT, () => {
+    app.listen(PORT, (error) => {
+        if (error) {
+            console.error("Greška pri pokretanju servera:", error.message);
+            process.exit(1);
+        }
+
         console.log(`Server je pokrenut na portu ${PORT}`);
     });
 };

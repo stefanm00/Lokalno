@@ -1,0 +1,111 @@
+import Product from "../models/Product.js";
+import { deleteImage } from "../utils/images.js";
+
+const FIELDS = [
+    "name",
+    "description",
+    "price",
+    "unit",
+    "category",
+    "city",
+    "offersDelivery",
+    "offersOnlinePayment"
+];
+
+// Prepisuje samo dozvoljena polja koja su poslata (prodavca niko ne može sam da zada)
+const applyData = (product, req) => {
+    const body = req.body || {};
+
+    for (const field of FIELDS) {
+        if (body[field] !== undefined) {
+            product[field] = body[field];
+        }
+    }
+
+    if (body.lat !== undefined) product.location.lat = body.lat;
+    if (body.lng !== undefined) product.location.lng = body.lng;
+    if (req.file) product.image = `/uploads/${req.file.filename}`;
+};
+
+// Svi oglasi (dostupno i gostima)
+export const getProducts = async (req, res) => {
+    // O prodavcu se javno prikazuju samo ime i mesto
+    const products = await Product.find()
+        .populate("seller", "name city")
+        .sort({ createdAt: -1 });
+
+    res.json({ products });
+};
+
+// Oglasi prijavljenog korisnika
+export const getMyProducts = async (req, res) => {
+    const products = await Product.find({ seller: req.user._id }).sort({ createdAt: -1 });
+
+    res.json({ products });
+};
+
+export const getProductById = async (req, res) => {
+    const product = await Product.findById(req.params.id).populate("seller", "name city");
+
+    if (!product) {
+        res.status(404).json({ message: "Oglas nije pronađen." });
+        return;
+    }
+
+    res.json({ product });
+};
+
+export const createProduct = async (req, res) => {
+    const product = new Product({ seller: req.user._id });
+
+    applyData(product, req);
+    await product.save();
+
+    res.status(201).json({ message: "Oglas je dodat.", product });
+};
+
+export const updateProduct = async (req, res) => {
+    const product = await Product.findById(req.params.id);
+
+    if (!product) {
+        res.status(404).json({ message: "Oglas nije pronađen." });
+        return;
+    }
+
+    if (!product.seller.equals(req.user._id)) {
+        res.status(403).json({ message: "Možete menjati samo svoje oglase." });
+        return;
+    }
+
+    const oldImage = product.image;
+
+    applyData(product, req);
+    await product.save();
+
+    // Stara slika se briše tek kada je izmena uspešno sačuvana
+    if (req.file) {
+        await deleteImage(oldImage);
+    }
+
+    res.json({ message: "Oglas je izmenjen.", product });
+};
+
+export const deleteProduct = async (req, res) => {
+    const product = await Product.findById(req.params.id);
+
+    if (!product) {
+        res.status(404).json({ message: "Oglas nije pronađen." });
+        return;
+    }
+
+    // Oglas može da obriše vlasnik ili admin
+    if (!product.seller.equals(req.user._id) && req.user.role !== "admin") {
+        res.status(403).json({ message: "Nemate pravo da obrišete ovaj oglas." });
+        return;
+    }
+
+    await product.deleteOne();
+    await deleteImage(product.image);
+
+    res.json({ message: "Oglas je obrisan." });
+};
