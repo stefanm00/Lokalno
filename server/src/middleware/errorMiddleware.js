@@ -7,7 +7,8 @@ export const notFound = (req, res, next) => {
 
 // Centralna obrada svih grešaka (4 parametra označavaju Express-u da je ovo error handler)
 export const errorHandler = (err, req, res, next) => {
-    const statusCode = err.statusCode || err.status || 500;
+    // Greške validacije iz Mongoose modela su greška korisnika, ne servera
+    const statusCode = err.name === "ValidationError" ? 400 : err.statusCode || err.status || 500;
 
     // Neočekivane greške ispisujemo u terminal, a korisniku ne otkrivamo detalje
     if (statusCode >= 500) {

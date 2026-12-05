@@ -7,9 +7,9 @@ const connectDB = async () => {
             dbName: process.env.MONGODB_DB_NAME
         });
 
-        console.log("MongoDB connected successfully!");
+        console.log("Povezivanje sa MongoDB bazom je uspelo!");
     } catch (error) {
-        console.error("MongoDB connection error:", error.message);
+        console.error("Greška pri povezivanju sa MongoDB bazom:", error.message);
         process.exit(1);
     }
 };
