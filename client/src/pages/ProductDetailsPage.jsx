@@ -1,0 +1,34 @@
+import { Link, useParams } from "react-router";
+import { API_URL } from "../api.js";
+import { CATEGORIES, formatPrice } from "../constants.js";
+import useFetch from "../hooks/useFetch.js";
+
+const ProductDetailsPage = () => {
+    const { id } = useParams();
+    const { data, error, loading } = useFetch(`/api/products/${id}`);
+
+    if (loading) return <p>Učitavanje...</p>;
+    if (error) return <p className="error">{error}</p>;
+
+    const { product } = data;
+
+    return (
+        <>
+            <p><Link to="/">&larr; Svi oglasi</Link></p>
+            <div className="details">
+                <img src={`${API_URL}${product.image}`} alt={product.name} />
+                <div>
+                    <h1>{product.name}</h1>
+                    <p className="price">{formatPrice(product)}</p>
+                    <p className="muted">{CATEGORIES[product.category]} · {product.city}</p>
+                    {product.description && <p>{product.description}</p>}
+                    <p>Prodavac: {product.seller?.name || "nepoznat"}</p>
+                    <p>Dostava: {product.offersDelivery ? "da" : "ne"}</p>
+                    <p>Online plaćanje: {product.offersOnlinePayment ? "da" : "ne"}</p>
+                </div>
+            </div>
+        </>
+    );
+};
+
+export default ProductDetailsPage;

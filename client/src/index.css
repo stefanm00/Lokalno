@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f6f7f4;
+    color: #222;
+}
+
+a {
+    color: #2f6b2f;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.navbar {
+    background: #2f6b2f;
+    padding: 14px 0;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+input,
+select,
+button {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid #c9cfc4;
+    border-radius: 6px;
+}
+
+button {
+    background: #2f6b2f;
+    border-color: #2f6b2f;
+    color: #fff;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #fff;
+    color: #2f6b2f;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    padding-bottom: 24px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e0e4dc;
+    border-radius: 8px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 12px;
+}
+
+.card-body h3,
+.card-body p {
+    margin: 0 0 6px;
+}
+
+.price {
+    font-weight: bold;
+    color: #2f6b2f;
+}
+
+.muted {
+    color: #666;
+}
+
+.error {
+    color: #b00020;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    padding-bottom: 24px;
+}
+
+.details img {
+    width: 100%;
+    border-radius: 8px;
+}
