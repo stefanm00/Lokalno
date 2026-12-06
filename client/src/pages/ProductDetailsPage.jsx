@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router";
 import { API_URL } from "../api.js";
+import AddToCartButton from "../components/AddToCartButton.jsx";
 import BaseMap, { MapMarker } from "../components/BaseMap.jsx";
 import SaveButton from "../components/SaveButton.jsx";
 import SellerBox from "../components/SellerBox.jsx";
@@ -31,8 +32,11 @@ const ProductDetailsPage = () => {
                     <p>Dostava: {product.offersDelivery ? "da" : "ne"}</p>
                     <p>Online plaćanje: {product.offersOnlinePayment ? "da" : "ne"}</p>
 
-                    {user && user.id !== product.seller?._id && (
-                        <SaveButton key={product._id} productId={product._id} />
+                    {user && product.seller && user.id !== product.seller._id && (
+                        <>
+                            <AddToCartButton key={`cart-${product._id}`} product={product} />
+                            <SaveButton key={product._id} productId={product._id} />
+                        </>
                     )}
                     {product.seller && <SellerBox key={product.seller._id} seller={product.seller} />}
                 </div>

@@ -11,6 +11,9 @@ import NewProductPage from "./pages/NewProductPage.jsx";
 import EditProductPage from "./pages/EditProductPage.jsx";
 import MapPage from "./pages/MapPage.jsx";
 import SavedProductsPage from "./pages/SavedProductsPage.jsx";
+import CartPage from "./pages/CartPage.jsx";
+import MyOrdersPage from "./pages/MyOrdersPage.jsx";
+import ReceivedOrdersPage from "./pages/ReceivedOrdersPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 const App = () => {
@@ -29,7 +32,10 @@ const App = () => {
                     <Route path="/oglasi/novi" element={<ProtectedRoute><NewProductPage /></ProtectedRoute>} />
                     <Route path="/oglasi/:id/izmena" element={<ProtectedRoute><EditProductPage /></ProtectedRoute>} />
                     <Route path="/sacuvani" element={<ProtectedRoute><SavedProductsPage /></ProtectedRoute>} />
-                    <Route path="*" element={<NotFoundPage />} />
+                    <Route path="/korpa" element={<ProtectedRoute><CartPage /></ProtectedRoute>} />
+                    <Route path="/narudzbine" element={<ProtectedRoute><MyOrdersPage /></ProtectedRoute>} />
+                    <Route path="/primljene-narudzbine" element={<ProtectedRoute><ReceivedOrdersPage /></ProtectedRoute>} />
+                    <Route path="*"element={<NotFoundPage />} />
                 </Routes>
             </main>
         </>

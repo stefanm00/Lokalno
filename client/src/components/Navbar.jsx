@@ -1,8 +1,10 @@
 import { Link } from "react-router";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useCart } from "../context/CartContext.jsx";
 
 const Navbar = () => {
     const { user, loading, logout } = useAuth();
+    const { items } = useCart();
 
     return (
         <header className="navbar">
@@ -16,6 +18,9 @@ const Navbar = () => {
                         user ? (
                             <>
                                 <Link to="/sacuvani">Sačuvani</Link>
+                                <Link to="/korpa">Korpa{items.length > 0 && ` (${items.length})`}</Link>
+                                <Link to="/narudzbine">Narudžbine</Link>
+                                <Link to="/primljene-narudzbine">Primljene</Link>
                                 <Link to="/moji-oglasi">Moji oglasi</Link>
                                 <Link to="/nalog">{user.name}</Link>
                                 <button type="button" className="secondary" onClick={logout}>

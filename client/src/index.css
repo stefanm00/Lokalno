@@ -203,3 +203,81 @@ button.secondary {
     width: 100%;
     border-radius: 8px;
 }
+
+.cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid #e0e4dc;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.cart-item > div {
+    flex: 1;
+    min-width: 160px;
+}
+
+.cart-item p {
+    margin: 4px 0;
+}
+
+.cart-item label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cart-item input {
+    width: 100px;
+}
+
+.order {
+    background: #fff;
+    border: 1px solid #e0e4dc;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.order p {
+    margin: 4px 0;
+}
+
+.order-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.status {
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: #e8ece4;
+    font-size: 0.9rem;
+}
+
+.status-pending {
+    background: #fff3cd;
+}
+
+.status-accepted,
+.status-completed {
+    background: #d4edda;
+}
+
+.status-rejected,
+.status-cancelled {
+    background: #f8d7da;
+}
