@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import ProductCard from "../components/ProductCard.jsx";
 import ProductFilters from "../components/ProductFilters.jsx";
 import useFetch from "../hooks/useFetch.js";
@@ -10,6 +10,7 @@ const ProductsPage = () => {
     return (
         <>
             <h1>Oglasi</h1>
+            <p><Link to={`/mapa?${searchParams}`}>Prikaži na mapi</Link></p>
             <ProductFilters />
 
             {loading && <p>Učitavanje...</p>}

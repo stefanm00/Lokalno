@@ -1,12 +1,21 @@
 import { useState } from "react";
 import { API_URL } from "../api.js";
 import { CATEGORIES, UNITS } from "../constants.js";
+import LocationPicker from "./LocationPicker.jsx";
 import SubmitForm from "./SubmitForm.jsx";
 
 // Ista forma služi za dodavanje i za izmenu oglasa
 const ProductForm = ({ product, defaultCity, onSubmit, buttonText }) => {
     const [delivery, setDelivery] = useState(product?.offersDelivery || false);
     const [onlinePayment, setOnlinePayment] = useState(product?.offersOnlinePayment || false);
+
+    const [lat, setLat] = useState(product?.location.lat ?? "");
+    const [lng, setLng] = useState(product?.location.lng ?? "");
+
+    const pickLocation = (newLat, newLng) => {
+        setLat(newLat);
+        setLng(newLng);
+    };
 
     const handleSubmit = (values, formData) => {
         // Neoznačeno polje se inače ne šalje, pa server ne bi znao da je isključeno
@@ -54,13 +63,15 @@ const ProductForm = ({ product, defaultCity, onSubmit, buttonText }) => {
                 Mesto
                 <input name="city" defaultValue={product?.city || defaultCity} required />
             </label>
+            <p className="hint">Kliknite na mapu da izaberete lokaciju.</p>
+            <LocationPicker lat={lat} lng={lng} onPick={pickLocation} />
             <label>
-                Geografska širina (npr. 43.32)
-                <input name="lat" type="number" min="-90" max="90" step="any" defaultValue={product?.location.lat} required />
+                Geografska širina
+                <input name="lat" type="number" min="-90" max="90" step="any" value={lat} onChange={(e) => setLat(e.target.value)} required />
             </label>
             <label>
-                Geografska dužina (npr. 21.89)
-                <input name="lng" type="number" min="-180" max="180" step="any" defaultValue={product?.location.lng} required />
+                Geografska dužina
+                <input name="lng" type="number" min="-180" max="180" step="any" value={lng} onChange={(e) => setLng(e.target.value)} required />
             </label>
 
             {product && <img className="preview" src={`${API_URL}${product.image}`} alt="Trenutna slika" />}

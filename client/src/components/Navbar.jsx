@@ -9,9 +9,11 @@ const Navbar = () => {
             <div className="container">
                 <Link to="/" className="logo">Lokalno</Link>
 
-                {!loading && (
-                    <nav>
-                        {user ? (
+                <nav>
+                    <Link to="/mapa">Mapa</Link>
+
+                    {!loading && (
+                        user ? (
                             <>
                                 <Link to="/moji-oglasi">Moji oglasi</Link>
                                 <Link to="/nalog">{user.name}</Link>
@@ -24,9 +26,9 @@ const Navbar = () => {
                                 <Link to="/prijava">Prijava</Link>
                                 <Link to="/registracija">Registracija</Link>
                             </>
-                        )}
-                    </nav>
-                )}
+                        )
+                    )}
+                </nav>
             </div>
         </header>
     );

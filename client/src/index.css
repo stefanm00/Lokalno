@@ -35,6 +35,7 @@ a {
 
 .navbar nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 16px;
 }
@@ -72,6 +73,15 @@ a {
     justify-content: space-between;
     align-items: center;
     padding-top: 8px;
+}
+
+.form .map {
+    height: 260px;
+    margin: 0;
+}
+
+.hint {
+    margin: 0;
 }
 
 .form .error {
@@ -112,6 +122,12 @@ button {
 button.secondary {
     background: #fff;
     color: #2f6b2f;
+}
+
+.map {
+    height: 480px;
+    margin-bottom: 24px;
+    border-radius: 8px;
 }
 
 .grid {

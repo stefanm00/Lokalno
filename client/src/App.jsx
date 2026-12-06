@@ -9,6 +9,7 @@ import ProductDetailsPage from "./pages/ProductDetailsPage.jsx";
 import MyProductsPage from "./pages/MyProductsPage.jsx";
 import NewProductPage from "./pages/NewProductPage.jsx";
 import EditProductPage from "./pages/EditProductPage.jsx";
+import MapPage from "./pages/MapPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 const App = () => {
@@ -18,6 +19,7 @@ const App = () => {
             <main className="container">
                 <Routes>
                     <Route path="/" element={<ProductsPage />} />
+                    <Route path="/mapa" element={<MapPage />} />
                     <Route path="/oglasi/:id" element={<ProductDetailsPage />} />
                     <Route path="/prijava" element={<LoginPage />} />
                     <Route path="/registracija" element={<RegisterPage />} />

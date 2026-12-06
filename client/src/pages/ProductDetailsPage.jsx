@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router";
 import { API_URL } from "../api.js";
+import BaseMap, { MapMarker } from "../components/BaseMap.jsx";
 import { CATEGORIES, formatPrice } from "../constants.js";
 import useFetch from "../hooks/useFetch.js";
 
@@ -11,6 +12,7 @@ const ProductDetailsPage = () => {
     if (error) return <p className="error">{error}</p>;
 
     const { product } = data;
+    const position = [product.location.lat, product.location.lng];
 
     return (
         <>
@@ -27,6 +29,11 @@ const ProductDetailsPage = () => {
                     <p>Online plaćanje: {product.offersOnlinePayment ? "da" : "ne"}</p>
                 </div>
             </div>
+
+            <h2>Lokacija</h2>
+            <BaseMap key={product._id} center={position} zoom={13}>
+                <MapMarker position={position} />
+            </BaseMap>
         </>
     );
 };
