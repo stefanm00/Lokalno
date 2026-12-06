@@ -1,11 +1,15 @@
 import { Link, useParams } from "react-router";
 import { API_URL } from "../api.js";
 import BaseMap, { MapMarker } from "../components/BaseMap.jsx";
+import SaveButton from "../components/SaveButton.jsx";
+import SellerBox from "../components/SellerBox.jsx";
 import { CATEGORIES, formatPrice } from "../constants.js";
+import { useAuth } from "../context/AuthContext.jsx";
 import useFetch from "../hooks/useFetch.js";
 
 const ProductDetailsPage = () => {
     const { id } = useParams();
+    const { user } = useAuth();
     const { data, error, loading } = useFetch(`/api/products/${id}`);
 
     if (loading) return <p>Učitavanje...</p>;
@@ -24,9 +28,13 @@ const ProductDetailsPage = () => {
                     <p className="price">{formatPrice(product)}</p>
                     <p className="muted">{CATEGORIES[product.category]} · {product.city}</p>
                     {product.description && <p>{product.description}</p>}
-                    <p>Prodavac: {product.seller?.name || "nepoznat"}</p>
                     <p>Dostava: {product.offersDelivery ? "da" : "ne"}</p>
                     <p>Online plaćanje: {product.offersOnlinePayment ? "da" : "ne"}</p>
+
+                    {user && user.id !== product.seller?._id && (
+                        <SaveButton key={product._id} productId={product._id} />
+                    )}
+                    {product.seller && <SellerBox key={product.seller._id} seller={product.seller} />}
                 </div>
             </div>
 

@@ -15,6 +15,7 @@ const Navbar = () => {
                     {!loading && (
                         user ? (
                             <>
+                                <Link to="/sacuvani">Sačuvani</Link>
                                 <Link to="/moji-oglasi">Moji oglasi</Link>
                                 <Link to="/nalog">{user.name}</Link>
                                 <button type="button" className="secondary" onClick={logout}>

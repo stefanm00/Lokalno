@@ -8,8 +8,12 @@ const useFetch = (path) => {
     const [state, setState] = useState(START);
 
     useEffect(() => {
-        const controller = new AbortController();
         setState(START);
+
+        // Bez putanje se ništa ne učitava
+        if (!path) return;
+
+        const controller = new AbortController();
 
         apiRequest(path, { signal: controller.signal })
             .then((data) => {

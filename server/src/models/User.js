@@ -36,7 +36,13 @@ const userSchema = new mongoose.Schema(
         isBlocked: {
             type: Boolean,
             default: false
-        }
+        },
+        savedProducts: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Product"
+            }
+        ]
     },
     { timestamps: true }
 );

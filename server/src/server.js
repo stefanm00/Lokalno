@@ -6,6 +6,8 @@ import connectDB from "./config/db.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
+import sellerRoutes from "./routes/sellerRoutes.js";
+import savedRoutes from "./routes/savedRoutes.js";
 import { uploadsDir } from "./utils/images.js";
 
 dotenv.config();
@@ -34,6 +36,12 @@ app.use("/api/auth", authRoutes);
 
 // Rute za oglase
 app.use("/api/products", productRoutes);
+
+// Rute za prodavce (kontakt i ocene)
+app.use("/api/sellers", sellerRoutes);
+
+// Rute za sačuvane oglase
+app.use("/api/saved", savedRoutes);
 
 // Obrada grešaka (mora da stoji posle svih ruta)
 app.use(notFound);

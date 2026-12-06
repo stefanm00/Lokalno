@@ -10,6 +10,7 @@ import MyProductsPage from "./pages/MyProductsPage.jsx";
 import NewProductPage from "./pages/NewProductPage.jsx";
 import EditProductPage from "./pages/EditProductPage.jsx";
 import MapPage from "./pages/MapPage.jsx";
+import SavedProductsPage from "./pages/SavedProductsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 const App = () => {
@@ -27,6 +28,7 @@ const App = () => {
                     <Route path="/moji-oglasi" element={<ProtectedRoute><MyProductsPage /></ProtectedRoute>} />
                     <Route path="/oglasi/novi" element={<ProtectedRoute><NewProductPage /></ProtectedRoute>} />
                     <Route path="/oglasi/:id/izmena" element={<ProtectedRoute><EditProductPage /></ProtectedRoute>} />
+                    <Route path="/sacuvani" element={<ProtectedRoute><SavedProductsPage /></ProtectedRoute>} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>
