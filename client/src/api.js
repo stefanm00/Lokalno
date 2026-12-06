@@ -7,6 +7,15 @@ export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const saveToken = (token) => localStorage.setItem(TOKEN_KEY, token);
 export const removeToken = () => localStorage.removeItem(TOKEN_KEY);
 
+// AuthContext ovde postavlja funkciju koja odjavljuje korisnika kada server odbije token
+let onSessionEnd = null;
+export const setSessionEndHandler = (handler) => {
+    onSessionEnd = handler;
+};
+
+// Prijava i registracija vraćaju 401 za pogrešne podatke, to nije istek prijave
+const AUTH_PATHS = ["/api/auth/login", "/api/auth/register"];
+
 // Zajednička funkcija za sve zahteve ka serveru
 export const apiRequest = async (path, options = {}) => {
     const headers = { ...options.headers };
@@ -29,6 +38,13 @@ export const apiRequest = async (path, options = {}) => {
     if (!response.ok) {
         const error = new Error(data.message || "Došlo je do greške.");
         error.status = response.status;
+
+        // Istekao token ili blokiran nalog: korisnik se odjavljuje
+        const sessionEnded = response.status === 401 || data.code === "ACCOUNT_BLOCKED";
+        // Provera tokena sprečava da stari zahtev odjavi korisnika koji se u međuvremenu ponovo prijavio
+        const sameSession = token && getToken() === token;
+        if (sameSession && sessionEnded && !AUTH_PATHS.includes(path) && onSessionEnd) onSessionEnd();
+
         throw error;
     }
 

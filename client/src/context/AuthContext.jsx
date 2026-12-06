@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { apiRequest, getToken, removeToken, saveToken } from "../api.js";
+import { apiRequest, getToken, removeToken, saveToken, setSessionEndHandler } from "../api.js";
 
 const AuthContext = createContext(null);
 
@@ -28,6 +28,16 @@ export const AuthProvider = ({ children }) => {
             });
 
         return () => controller.abort();
+    }, []);
+
+    // Svaki zahtev koji server odbije zbog tokena odjavljuje korisnika
+    useEffect(() => {
+        setSessionEndHandler(() => {
+            removeToken();
+            setUser(null);
+        });
+
+        return () => setSessionEndHandler(null);
     }, []);
 
     const authenticate = async (path, values) => {
