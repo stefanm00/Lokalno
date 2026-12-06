@@ -10,5 +10,7 @@ export const CATEGORIES = {
     "ostalo": "Ostalo"
 };
 
+export const UNITS = ["kg", "l", "kom", "pakovanje"];
+
 export const formatPrice = (product) =>
     `${product.price.toLocaleString("sr-Latn-RS")} din / ${product.unit}`;

@@ -1,5 +1,5 @@
 import { Link, Navigate, useLocation } from "react-router";
-import AuthForm from "../components/AuthForm.jsx";
+import SubmitForm from "../components/SubmitForm.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const RegisterPage = () => {
@@ -11,7 +11,7 @@ const RegisterPage = () => {
     return (
         <>
             <h1>Registracija</h1>
-            <AuthForm onSubmit={register} buttonText="Registruj se">
+            <SubmitForm onSubmit={register} buttonText="Registruj se">
                 <label>
                     Ime i prezime
                     <input name="name" required />
@@ -32,7 +32,7 @@ const RegisterPage = () => {
                     Mesto
                     <input name="city" />
                 </label>
-            </AuthForm>
+            </SubmitForm>
             <p>Već imate nalog? <Link to="/prijava" state={location.state}>Prijavite se</Link></p>
         </>
     );

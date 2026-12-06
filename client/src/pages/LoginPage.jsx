@@ -1,5 +1,5 @@
 import { Link, Navigate, useLocation } from "react-router";
-import AuthForm from "../components/AuthForm.jsx";
+import SubmitForm from "../components/SubmitForm.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const LoginPage = () => {
@@ -11,7 +11,7 @@ const LoginPage = () => {
     return (
         <>
             <h1>Prijava</h1>
-            <AuthForm onSubmit={login} buttonText="Prijavi se">
+            <SubmitForm onSubmit={login} buttonText="Prijavi se">
                 <label>
                     Email
                     <input name="email" type="email" required />
@@ -20,7 +20,7 @@ const LoginPage = () => {
                     Lozinka
                     <input name="password" type="password" required />
                 </label>
-            </AuthForm>
+            </SubmitForm>
             <p>Nemate nalog? <Link to="/registracija" state={location.state}>Registrujte se</Link></p>
         </>
     );

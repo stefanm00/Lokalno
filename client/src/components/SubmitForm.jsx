@@ -1,19 +1,19 @@
 import { useState } from "react";
 
-// Zajednički deo forme za prijavu i registraciju
-const AuthForm = ({ onSubmit, buttonText, children }) => {
+// Forma sa porukom o grešci i zaključanim dugmetom dok traje slanje
+const SubmitForm = ({ onSubmit, buttonText, children }) => {
     const [error, setError] = useState("");
     const [sending, setSending] = useState(false);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        const values = Object.fromEntries(new FormData(event.target));
+        const formData = new FormData(event.target);
 
         setError("");
         setSending(true);
 
         try {
-            await onSubmit(values);
+            await onSubmit(Object.fromEntries(formData), formData);
         } catch (err) {
             setError(err.message);
         } finally {
@@ -32,4 +32,4 @@ const AuthForm = ({ onSubmit, buttonText, children }) => {
     );
 };
 
-export default AuthForm;
+export default SubmitForm;

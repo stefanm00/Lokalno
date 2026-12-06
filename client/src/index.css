@@ -56,6 +56,24 @@ a {
     gap: 4px;
 }
 
+.form .checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview {
+    max-width: 200px;
+    border-radius: 8px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+}
+
 .form .error {
     margin: 0;
 }
@@ -76,6 +94,7 @@ a {
 
 input,
 select,
+textarea,
 button {
     font: inherit;
     padding: 8px 10px;
@@ -103,6 +122,7 @@ button.secondary {
 }
 
 .card {
+    display: block;
     background: #fff;
     border: 1px solid #e0e4dc;
     border-radius: 8px;

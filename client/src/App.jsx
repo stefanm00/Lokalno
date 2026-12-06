@@ -6,6 +6,9 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 import ProductsPage from "./pages/ProductsPage.jsx";
 import ProductDetailsPage from "./pages/ProductDetailsPage.jsx";
+import MyProductsPage from "./pages/MyProductsPage.jsx";
+import NewProductPage from "./pages/NewProductPage.jsx";
+import EditProductPage from "./pages/EditProductPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 const App = () => {
@@ -19,6 +22,9 @@ const App = () => {
                     <Route path="/prijava" element={<LoginPage />} />
                     <Route path="/registracija" element={<RegisterPage />} />
                     <Route path="/nalog" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+                    <Route path="/moji-oglasi" element={<ProtectedRoute><MyProductsPage /></ProtectedRoute>} />
+                    <Route path="/oglasi/novi" element={<ProtectedRoute><NewProductPage /></ProtectedRoute>} />
+                    <Route path="/oglasi/:id/izmena" element={<ProtectedRoute><EditProductPage /></ProtectedRoute>} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>
