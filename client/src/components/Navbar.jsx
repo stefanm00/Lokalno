@@ -1,10 +1,31 @@
 import { Link } from "react-router";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const Navbar = () => {
+    const { user, loading, logout } = useAuth();
+
     return (
         <header className="navbar">
             <div className="container">
                 <Link to="/" className="logo">Lokalno</Link>
+
+                {!loading && (
+                    <nav>
+                        {user ? (
+                            <>
+                                <Link to="/nalog">{user.name}</Link>
+                                <button type="button" className="secondary" onClick={logout}>
+                                    Odjavi se
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <Link to="/prijava">Prijava</Link>
+                                <Link to="/registracija">Registracija</Link>
+                            </>
+                        )}
+                    </nav>
+                )}
             </div>
         </header>
     );

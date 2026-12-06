@@ -1,5 +1,9 @@
 import { Route, Routes } from "react-router";
 import Navbar from "./components/Navbar.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
 import ProductsPage from "./pages/ProductsPage.jsx";
 import ProductDetailsPage from "./pages/ProductDetailsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
@@ -12,6 +16,9 @@ const App = () => {
                 <Routes>
                     <Route path="/" element={<ProductsPage />} />
                     <Route path="/oglasi/:id" element={<ProductDetailsPage />} />
+                    <Route path="/prijava" element={<LoginPage />} />
+                    <Route path="/registracija" element={<RegisterPage />} />
+                    <Route path="/nalog" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>
