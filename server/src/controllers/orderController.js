@@ -1,0 +1,239 @@
+import mongoose from "mongoose";
+import Order from "../models/Order.js";
+import Product from "../models/Product.js";
+
+const MAX_ITEMS = 50;
+const MAX_QUANTITY = 1000;
+
+const fail = (res, status, message) => {
+    res.status(status).json({ message });
+};
+
+// Spisak iz korpe: [{ productId, quantity }], isti proizvod se spaja u jednu stavku
+const parseItems = (items) => {
+    if (!Array.isArray(items) || items.length === 0 || items.length > MAX_ITEMS) return null;
+
+    const quantities = new Map();
+
+    for (const item of items) {
+        const id = item?.productId;
+        const quantity = item?.quantity;
+
+        if (typeof id !== "string" || !mongoose.isValidObjectId(id)) return null;
+        if (typeof quantity !== "number" || !(quantity > 0)) return null;
+
+        quantities.set(id, (quantities.get(id) || 0) + quantity);
+    }
+
+    for (const quantity of quantities.values()) {
+        if (quantity > MAX_QUANTITY) return null;
+    }
+
+    return quantities;
+};
+
+// Cena i količina se računaju na serveru, klijentu se ne veruje
+const roundMoney = (value) => Math.round(value * 100) / 100;
+
+// Pravi narudžbine iz korpe: po jedna za svakog prodavca
+export const createOrders = async (req, res) => {
+    const { deliveryMethod = "pickup", paymentMethod = "cash", address, phone, note } = req.body || {};
+
+    const quantities = parseItems(req.body?.items);
+
+    if (!quantities) {
+        fail(res, 400, "Korpa nije ispravna.");
+        return;
+    }
+
+    if (!["pickup", "delivery"].includes(deliveryMethod) || !["cash", "online"].includes(paymentMethod)) {
+        fail(res, 400, "Način preuzimanja ili plaćanja nije ispravan.");
+        return;
+    }
+
+    const products = await Product.find({ _id: { $in: [...quantities.keys()] } }).populate("seller", "isBlocked");
+
+    if (products.length !== quantities.size) {
+        fail(res, 400, "Neki proizvodi iz korpe više ne postoje.");
+        return;
+    }
+
+    // Proizvodi se grupišu po prodavcu
+    const groups = new Map();
+
+    for (const product of products) {
+        if (!product.seller || product.seller.isBlocked) {
+            fail(res, 400, `Proizvod "${product.name}" trenutno nije dostupan.`);
+            return;
+        }
+
+        if (product.seller._id.equals(req.user._id)) {
+            fail(res, 400, "Ne možete naručiti sopstveni proizvod.");
+            return;
+        }
+
+        if (deliveryMethod === "delivery" && !product.offersDelivery) {
+            fail(res, 400, `Proizvod "${product.name}" nema dostavu.`);
+            return;
+        }
+
+        if (paymentMethod === "online" && !product.offersOnlinePayment) {
+            fail(res, 400, `Proizvod "${product.name}" nema online plaćanje.`);
+            return;
+        }
+
+        const sellerId = product.seller._id.toString();
+        if (!groups.has(sellerId)) groups.set(sellerId, []);
+
+        groups.get(sellerId).push({
+            product: product._id,
+            name: product.name,
+            price: product.price,
+            unit: product.unit,
+            quantity: quantities.get(product._id.toString())
+        });
+    }
+
+    const orders = [];
+
+    // Provera podataka za sve narudžbine pre nego što se bilo koja sačuva
+    for (const [sellerId, items] of groups) {
+        orders.push(new Order({
+            buyer: req.user._id,
+            seller: sellerId,
+            items,
+            total: roundMoney(items.reduce((sum, item) => sum + item.price * item.quantity, 0)),
+            deliveryMethod,
+            address,
+            phone,
+            note,
+            paymentMethod,
+            // Plaćanje je simulacija: online se odmah vodi kao plaćeno
+            paymentStatus: paymentMethod === "online" ? "paid" : "unpaid"
+        }));
+    }
+
+    await Promise.all(orders.map((order) => order.validate()));
+    await Promise.all(orders.map((order) => order.save()));
+
+    res.status(201).json({ message: "Narudžbina je poslata.", orders });
+};
+
+// Narudžbine koje je napravio prijavljeni korisnik
+export const getMyOrders = async (req, res) => {
+    const orders = await Order.find({ buyer: req.user._id })
+        .populate("seller", "name city")
+        .sort({ createdAt: -1 });
+
+    res.json({ orders });
+};
+
+// Narudžbine koje su stigle prijavljenom korisniku kao prodavcu
+export const getReceivedOrders = async (req, res) => {
+    const orders = await Order.find({ seller: req.user._id })
+        .populate("buyer", "name")
+        .sort({ createdAt: -1 });
+
+    res.json({ orders });
+};
+
+// Narudžbinu vide samo kupac i prodavac
+const findOrder = async (req, res) => {
+    const order = await Order.findById(req.params.id);
+
+    if (!order || (!order.buyer.equals(req.user._id) && !order.seller.equals(req.user._id))) {
+        fail(res, 404, "Narudžbina nije pronađena.");
+        return null;
+    }
+
+    return order;
+};
+
+// Odbijena ili otkazana plaćena narudžbina se vraća (simulacija)
+const closeOrder = async (order, status) => {
+    order.status = status;
+    if (order.paymentStatus === "paid") order.paymentStatus = "refunded";
+
+    await order.save();
+};
+
+export const acceptOrder = async (req, res) => {
+    const order = await findOrder(req, res);
+    if (!order) return;
+
+    if (!order.seller.equals(req.user._id)) {
+        fail(res, 403, "Samo prodavac može da prihvati narudžbinu.");
+        return;
+    }
+
+    if (order.status !== "pending") {
+        fail(res, 400, "Narudžbina više nije na čekanju.");
+        return;
+    }
+
+    order.status = "accepted";
+    await order.save();
+
+    res.json({ message: "Narudžbina je prihvaćena.", order });
+};
+
+export const rejectOrder = async (req, res) => {
+    const order = await findOrder(req, res);
+    if (!order) return;
+
+    if (!order.seller.equals(req.user._id)) {
+        fail(res, 403, "Samo prodavac može da odbije narudžbinu.");
+        return;
+    }
+
+    if (order.status !== "pending") {
+        fail(res, 400, "Narudžbina više nije na čekanju.");
+        return;
+    }
+
+    await closeOrder(order, "rejected");
+
+    res.json({ message: "Narudžbina je odbijena.", order });
+};
+
+export const cancelOrder = async (req, res) => {
+    const order = await findOrder(req, res);
+    if (!order) return;
+
+    if (!order.buyer.equals(req.user._id)) {
+        fail(res, 403, "Samo kupac može da otkaže narudžbinu.");
+        return;
+    }
+
+    if (order.status !== "pending") {
+        fail(res, 400, "Otkazati se može samo narudžbina na čekanju.");
+        return;
+    }
+
+    await closeOrder(order, "cancelled");
+
+    res.json({ message: "Narudžbina je otkazana.", order });
+};
+
+// Prodavac označava da je prihvaćena narudžbina isporučena ili preuzeta
+export const completeOrder = async (req, res) => {
+    const order = await findOrder(req, res);
+    if (!order) return;
+
+    if (!order.seller.equals(req.user._id)) {
+        fail(res, 403, "Samo prodavac može da završi narudžbinu.");
+        return;
+    }
+
+    if (order.status !== "accepted") {
+        fail(res, 400, "Završiti se može samo prihvaćena narudžbina.");
+        return;
+    }
+
+    order.status = "completed";
+    // Gotovinska narudžbina se naplaćuje pri preuzimanju
+    if (order.paymentStatus === "unpaid") order.paymentStatus = "paid";
+    await order.save();
+
+    res.json({ message: "Narudžbina je završena.", order });
+};

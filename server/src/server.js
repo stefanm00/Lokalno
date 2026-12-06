@@ -8,6 +8,7 @@ import authRoutes from "./routes/authRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import sellerRoutes from "./routes/sellerRoutes.js";
 import savedRoutes from "./routes/savedRoutes.js";
+import orderRoutes from "./routes/orderRoutes.js";
 import { uploadsDir } from "./utils/images.js";
 
 dotenv.config();
@@ -42,6 +43,9 @@ app.use("/api/sellers", sellerRoutes);
 
 // Rute za sačuvane oglase
 app.use("/api/saved", savedRoutes);
+
+// Rute za narudžbine
+app.use("/api/orders", orderRoutes);
 
 // Obrada grešaka (mora da stoji posle svih ruta)
 app.use(notFound);
