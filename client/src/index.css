@@ -281,3 +281,33 @@ button.secondary {
 .status-cancelled {
     background: #f8d7da;
 }
+
+.tabs {
+    margin-bottom: 16px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 24px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.table th,
+.table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e0e4dc;
+    text-align: left;
+}
+
+.table th {
+    background: #e8ece4;
+}
+
+.table tr.blocked {
+    background: #fbeaea;
+}

@@ -20,6 +20,13 @@ export const errorHandler = (err, req, res, next) => {
     } else if (err.code === 11000) {
         statusCode = 400;
         message = "Zapis sa ovim podacima već postoji.";
+    } else if (err.type === "entity.parse.failed") {
+        statusCode = 400;
+        message = "Podaci nisu ispravno poslati.";
+    } else if (err.name === "VersionError") {
+        // Dva zahteva su istovremeno menjala isti zapis
+        statusCode = 409;
+        message = "Podaci su u međuvremenu promenjeni. Osvežite stranicu.";
     } else if (err.name === "MulterError") {
         statusCode = 400;
         message = err.code === "LIMIT_FILE_SIZE"

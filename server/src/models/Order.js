@@ -91,7 +91,8 @@ const orderSchema = new mongoose.Schema(
             default: "pending"
         }
     },
-    { timestamps: true }
+    // optimisticConcurrency: ako dva zahteva istovremeno menjaju narudžbinu, drugi ne prolazi
+    { timestamps: true, optimisticConcurrency: true }
 );
 
 orderSchema.pre("validate", function () {

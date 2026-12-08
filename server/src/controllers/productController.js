@@ -1,4 +1,5 @@
 import Product from "../models/Product.js";
+import User from "../models/User.js";
 import { deleteImage } from "../utils/images.js";
 import { buildSearchRegex } from "../utils/search.js";
 
@@ -45,12 +46,20 @@ const buildFilter = (query) => {
     return filter;
 };
 
+// Javno se o prodavcu prikazuju samo ime i mesto; blokiran prodavac postaje null
+export const PUBLIC_SELLER = {
+    path: "seller",
+    select: "name city",
+    match: { isBlocked: { $ne: true } }
+};
+
 // Svi oglasi uz pretragu i filtere (dostupno i gostima)
 export const getProducts = async (req, res) => {
-    // O prodavcu se javno prikazuju samo ime i mesto
-    const products = await Product.find(buildFilter(req.query))
-        .populate("seller", "name city")
-        .sort({ createdAt: -1 });
+    // Oglasi blokiranih prodavaca se ne prikazuju
+    const blockedIds = await User.distinct("_id", { isBlocked: true });
+    const filter = { ...buildFilter(req.query), seller: { $nin: blockedIds } };
+
+    const products = await Product.find(filter).populate(PUBLIC_SELLER).sort({ createdAt: -1 });
 
     res.json({ products });
 };
@@ -63,9 +72,9 @@ export const getMyProducts = async (req, res) => {
 };
 
 export const getProductById = async (req, res) => {
-    const product = await Product.findById(req.params.id).populate("seller", "name city");
+    const product = await Product.findById(req.params.id).populate(PUBLIC_SELLER);
 
-    if (!product) {
+    if (!product || !product.seller) {
         res.status(404).json({ message: "Oglas nije pronađen." });
         return;
     }

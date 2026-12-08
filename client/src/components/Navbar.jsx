@@ -22,6 +22,7 @@ const Navbar = () => {
                                 <Link to="/narudzbine">Narudžbine</Link>
                                 <Link to="/primljene-narudzbine">Primljene</Link>
                                 <Link to="/moji-oglasi">Moji oglasi</Link>
+                                {user.role === "admin" && <Link to="/admin">Admin</Link>}
                                 <Link to="/nalog">{user.name}</Link>
                                 <button type="button" className="secondary" onClick={logout}>
                                     Odjavi se
