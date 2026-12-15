@@ -4,6 +4,8 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
 import ProductsPage from "./pages/ProductsPage.jsx";
 import ProductDetailsPage from "./pages/ProductDetailsPage.jsx";
 import MyProductsPage from "./pages/MyProductsPage.jsx";
@@ -23,7 +25,9 @@ const App = () => {
             <Navbar />
             <main className="container">
                 <Routes>
-                    <Route path="/" element={<ProductsPage />} />
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/o-sajtu" element={<AboutPage />} />
+                    <Route path="/prodavnica" element={<ProductsPage />} />
                     <Route path="/mapa" element={<MapPage />} />
                     <Route path="/oglasi/:id" element={<ProductDetailsPage />} />
                     <Route path="/prijava" element={<LoginPage />} />

@@ -12,7 +12,9 @@ const Navbar = () => {
                 <Link to="/" className="logo">Lokalno</Link>
 
                 <nav>
+                    <Link to="/prodavnica">Prodavnica</Link>
                     <Link to="/mapa">Mapa</Link>
+                    <Link to="/o-sajtu">O sajtu</Link>
 
                     {!loading && (
                         user ? (

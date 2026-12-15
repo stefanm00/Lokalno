@@ -9,15 +9,16 @@ import {
 } from "../constants.js";
 import useFetch from "../hooks/useFetch.js";
 
-// Dugmad po ulozi: [akcija na serveru, tekst, status u kome je dostupna, pitanje za potvrdu]
-const ACTIONS = {
-    buyer: [["cancel", "Otkaži", "pending", "Otkazati narudžbinu?"]],
-    seller: [
-        ["accept", "Prihvati", "pending"],
-        ["reject", "Odbij", "pending", "Odbiti narudžbinu?"],
-        ["complete", "Označi kao završenu", "accepted"]
-    ]
-};
+// Dugmad koja kupac i prodavac vide, u zavisnosti od statusa narudžbine
+const BUYER_ACTIONS = [
+    { action: "cancel", text: "Otkaži", status: "pending", confirm: "Otkazati narudžbinu?" }
+];
+
+const SELLER_ACTIONS = [
+    { action: "accept", text: "Prihvati", status: "pending" },
+    { action: "reject", text: "Odbij", status: "pending", confirm: "Odbiti narudžbinu?" },
+    { action: "complete", text: "Označi kao završenu", status: "accepted" }
+];
 
 // Lista narudžbina: role "buyer" (moje) ili "seller" (primljene)
 const OrderList = ({ role }) => {
@@ -30,8 +31,10 @@ const OrderList = ({ role }) => {
     if (error) return <p className="error">{error}</p>;
     if (data.orders.length === 0) return <p>Nema narudžbina.</p>;
 
-    const handleAction = async (order, [action, , , question]) => {
-        if (question && !window.confirm(question)) return;
+    const actions = role === "buyer" ? BUYER_ACTIONS : SELLER_ACTIONS;
+
+    const handleAction = async (order, { action, confirm }) => {
+        if (confirm && !window.confirm(confirm)) return;
 
         setActionError("");
 
@@ -82,16 +85,16 @@ const OrderList = ({ role }) => {
                         {order.note && <p>Napomena: {order.note}</p>}
 
                         <div className="row">
-                            {ACTIONS[role]
-                                .filter((action) => action[2] === order.status)
-                                .map((action) => (
+                            {actions
+                                .filter((item) => item.status === order.status)
+                                .map((item) => (
                                     <button
-                                        key={action[0]}
+                                        key={item.action}
                                         type="button"
-                                        className={action[0] === "accept" || action[0] === "complete" ? "" : "secondary"}
-                                        onClick={() => handleAction(order, action)}
+                                        className={item.confirm ? "secondary" : ""}
+                                        onClick={() => handleAction(order, item)}
                                     >
-                                        {action[1]}
+                                        {item.text}
                                     </button>
                                 ))}
                         </div>

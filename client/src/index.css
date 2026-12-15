@@ -311,3 +311,67 @@ button.secondary {
 .table tr.blocked {
     background: #fbeaea;
 }
+
+/* Link koji izgleda kao dugme */
+.button {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #2f6b2f;
+    border-radius: 6px;
+    background: #2f6b2f;
+    color: #fff;
+    text-decoration: none;
+}
+
+.button.secondary {
+    background: #fff;
+    color: #2f6b2f;
+}
+
+.hero {
+    margin: 24px 0;
+    padding: 32px 24px;
+    background: #e8ece4;
+    border-radius: 8px;
+}
+
+.hero h1 {
+    margin-top: 0;
+}
+
+.hero p {
+    max-width: 640px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.categories a {
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid #c9cfc4;
+    border-radius: 16px;
+    text-decoration: none;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 0 0 24px;
+    list-style: none;
+}
+
+.steps li {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e0e4dc;
+    border-radius: 8px;
+}
+
+.steps h3 {
+    margin-top: 0;
+}

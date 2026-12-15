@@ -15,7 +15,9 @@ export const UNITS = ["kg", "l", "kom", "pakovanje"];
 export const formatPrice = (product) =>
     `${product.price.toLocaleString("sr-Latn-RS")} din / ${product.unit}`;
 
-export const formatMoney = (amount) => `${amount.toLocaleString("sr-Latn-RS")} din`;
+// Najviše dve decimale (npr. 0,5 kg × 12,35 din)
+export const formatMoney = (amount) =>
+    `${amount.toLocaleString("sr-Latn-RS", { maximumFractionDigits: 2 })} din`;
 
 // Korak za količinu: težina i zapremina po pola, ostalo po komad
 export const quantityStep = (unit) => (unit === "kg" || unit === "l" ? 0.5 : 1);

@@ -18,7 +18,7 @@ const CartPage = () => {
         return (
             <>
                 <h1>Korpa</h1>
-                <p>Korpa je prazna. <Link to="/">Pogledajte oglase</Link></p>
+                <p>Korpa je prazna. <Link to="/prodavnica">Pogledajte oglase</Link></p>
             </>
         );
     }
@@ -81,7 +81,7 @@ const CartPage = () => {
                                 onChange={(e) => handleQuantity(item, e.target.value)}
                             />
                         </label>
-                        <p className="price">{formatMoney(Math.round(product.price * item.quantity * 100) / 100)}</p>
+                        <p className="price">{formatMoney(product.price * item.quantity)}</p>
                         <button type="button" className="secondary" onClick={() => removeItem(product._id)}>
                             Ukloni
                         </button>
@@ -89,7 +89,7 @@ const CartPage = () => {
                 );
             })}
 
-            <p className="price">Ukupno: {formatMoney(Math.round(total * 100) / 100)}</p>
+            <p className="price">Ukupno: {formatMoney(total)}</p>
             {sellerCount > 1 && (
                 <p className="hint muted">Proizvodi od {sellerCount} prodavaca biće poslati kao zasebne narudžbine.</p>
             )}

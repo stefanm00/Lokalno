@@ -45,10 +45,18 @@ export const CartProvider = ({ children }) => {
             return;
         }
 
-        const { _id, name, price, unit, image, offersDelivery, offersOnlinePayment, seller } = product;
-        const snapshot = { _id, name, price, unit, image, offersDelivery, offersOnlinePayment, seller: { _id: seller._id, name: seller.name } };
+        const saved = {
+            _id: product._id,
+            name: product.name,
+            price: product.price,
+            unit: product.unit,
+            image: product.image,
+            offersDelivery: product.offersDelivery,
+            offersOnlinePayment: product.offersOnlinePayment,
+            seller: { _id: product.seller._id, name: product.seller.name }
+        };
 
-        update([...items, { product: snapshot, quantity: step }]);
+        update([...items, { product: saved, quantity: step }]);
     };
 
     const setQuantity = (productId, quantity) =>

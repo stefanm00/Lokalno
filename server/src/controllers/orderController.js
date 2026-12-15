@@ -20,7 +20,7 @@ const parseItems = (items) => {
         const quantity = item?.quantity;
 
         if (typeof id !== "string" || !mongoose.isValidObjectId(id)) return null;
-        if (typeof quantity !== "number" || !(quantity > 0)) return null;
+        if (typeof quantity !== "number" || quantity <= 0) return null;
 
         quantities.set(id, (quantities.get(id) || 0) + quantity);
     }
@@ -32,7 +32,6 @@ const parseItems = (items) => {
     return quantities;
 };
 
-// Cena i količina se računaju na serveru, klijentu se ne veruje
 const roundMoney = (value) => Math.round(value * 100) / 100;
 
 // Pravi narudžbine iz korpe: po jedna za svakog prodavca
@@ -51,6 +50,7 @@ export const createOrders = async (req, res) => {
         return;
     }
 
+    // Cene i nazivi se uzimaju iz baze, ne od klijenta
     const products = await Product.find({ _id: { $in: [...quantities.keys()] } }).populate("seller", "isBlocked");
 
     if (products.length !== quantities.size) {

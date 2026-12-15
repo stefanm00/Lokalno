@@ -59,7 +59,13 @@ export const getProducts = async (req, res) => {
     const blockedIds = await User.distinct("_id", { isBlocked: true });
     const filter = { ...buildFilter(req.query), seller: { $nin: blockedIds } };
 
-    const products = await Product.find(filter).populate(PUBLIC_SELLER).sort({ createdAt: -1 });
+    const query = Product.find(filter).populate(PUBLIC_SELLER).sort({ createdAt: -1 });
+
+    // Opciono samo prvih nekoliko (npr. ?limit=4 za početnu stranu)
+    const limit = Number(req.query.limit);
+    if (Number.isInteger(limit) && limit > 0 && limit <= 50) query.limit(limit);
+
+    const products = await query;
 
     res.json({ products });
 };

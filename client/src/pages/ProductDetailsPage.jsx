@@ -21,7 +21,7 @@ const ProductDetailsPage = () => {
 
     return (
         <>
-            <p><Link to="/">&larr; Svi oglasi</Link></p>
+            <p><Link to="/prodavnica">&larr; Svi oglasi</Link></p>
             <div className="details">
                 <img src={`${API_URL}${product.image}`} alt={product.name} />
                 <div>
