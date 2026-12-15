@@ -8,7 +8,7 @@ const EXTENSIONS = {
     "image/webp": ".webp"
 };
 
-// Slika se čuva pod nasumičnim imenom, da se fajlovi ne bi međusobno prepisali
+// Nasumično ime, da se slike ne prepisuju
 const storage = multer.diskStorage({
     destination: uploadsDir,
     filename: (req, file, cb) => cb(null, randomUUID() + EXTENSIONS[file.mimetype])
@@ -32,7 +32,7 @@ const upload = multer({
 }).single("image");
 
 export const uploadImage = (req, res, next) => {
-    // Ako se zahtev završi greškom, sačuvana slika se briše
+    // Ako zahtev ne uspe, slika se briše
     res.on("finish", () => {
         if (req.file && res.statusCode >= 400) {
             deleteImage(req.file.filename);

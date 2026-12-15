@@ -8,7 +8,7 @@ import shadowUrl from "leaflet/dist/images/marker-shadow.png";
 // Početni prikaz: cela Srbija
 export const SERBIA = { center: [44.2, 20.9], zoom: 7 };
 
-// Slike markera se uvoze ručno, jer ih Leaflet uz Vite ne pronalazi sam
+// Leaflet uz Vite ne nalazi slike markera, pa se uvoze ručno
 const icon = L.icon({
     iconUrl,
     iconRetinaUrl,

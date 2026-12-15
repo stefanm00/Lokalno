@@ -9,7 +9,7 @@ const fail = (res, status, message) => {
     res.status(status).json({ message });
 };
 
-// Spisak iz korpe: [{ productId, quantity }], isti proizvod se spaja u jednu stavku
+// items: [{ productId, quantity }], isti proizvod se sabira
 const parseItems = (items) => {
     if (!Array.isArray(items) || items.length === 0 || items.length > MAX_ITEMS) return null;
 
@@ -34,13 +34,13 @@ const parseItems = (items) => {
 
 const roundMoney = (value) => Math.round(value * 100) / 100;
 
-// Težina i zapremina se naručuju po pola, ostalo samo u celim komadima (isto kao na klijentu)
+// kg i l po pola, ostalo cele količine (kao na klijentu)
 const isValidQuantity = (quantity, unit) => {
     const step = unit === "kg" || unit === "l" ? 0.5 : 1;
     return Number.isInteger(quantity / step);
 };
 
-// Pravi narudžbine iz korpe: po jedna za svakog prodavca
+// Iz korpe se pravi po jedna narudžbina za svakog prodavca
 export const createOrders = async (req, res) => {
     const { deliveryMethod = "pickup", paymentMethod = "cash", address, phone, note } = req.body || {};
 
@@ -64,7 +64,7 @@ export const createOrders = async (req, res) => {
         return;
     }
 
-    // Proizvodi se grupišu po prodavcu
+    // Grupisanje po prodavcu
     const groups = new Map();
 
     for (const product of products) {
@@ -109,7 +109,7 @@ export const createOrders = async (req, res) => {
 
     const orders = [];
 
-    // Provera podataka za sve narudžbine pre nego što se bilo koja sačuva
+    // Prvo se proveravaju sve, pa tek onda čuvaju
     for (const [sellerId, items] of groups) {
         orders.push(new Order({
             buyer: req.user._id,
@@ -121,7 +121,7 @@ export const createOrders = async (req, res) => {
             phone,
             note,
             paymentMethod,
-            // Plaćanje je simulacija: online se odmah vodi kao plaćeno
+            // Simulacija: online je odmah plaćeno
             paymentStatus: paymentMethod === "online" ? "paid" : "unpaid"
         }));
     }
@@ -132,7 +132,7 @@ export const createOrders = async (req, res) => {
     res.status(201).json({ message: "Narudžbina je poslata.", orders });
 };
 
-// Narudžbine koje je napravio prijavljeni korisnik
+// Moje narudžbine (kupac)
 export const getMyOrders = async (req, res) => {
     const orders = await Order.find({ buyer: req.user._id })
         .populate("seller", "name city")
@@ -141,7 +141,7 @@ export const getMyOrders = async (req, res) => {
     res.json({ orders });
 };
 
-// Narudžbine koje su stigle prijavljenom korisniku kao prodavcu
+// Primljene narudžbine (prodavac)
 export const getReceivedOrders = async (req, res) => {
     const orders = await Order.find({ seller: req.user._id })
         .populate("buyer", "name")
@@ -162,7 +162,7 @@ const findOrder = async (req, res) => {
     return order;
 };
 
-// Odbijena ili otkazana plaćena narudžbina se vraća (simulacija)
+// Odbijanje i otkazivanje, plaćeno se vraća
 const closeOrder = async (order, status) => {
     order.status = status;
     if (order.paymentStatus === "paid") order.paymentStatus = "refunded";
@@ -228,7 +228,7 @@ export const cancelOrder = async (req, res) => {
     res.json({ message: "Narudžbina je otkazana.", order });
 };
 
-// Prodavac označava da je prihvaćena narudžbina isporučena ili preuzeta
+// Prodavac završava narudžbinu kad je isporučena ili preuzeta
 export const completeOrder = async (req, res) => {
     const order = await findOrder(req, res);
     if (!order) return;
@@ -244,7 +244,7 @@ export const completeOrder = async (req, res) => {
     }
 
     order.status = "completed";
-    // Gotovinska narudžbina se naplaćuje pri preuzimanju
+    // Gotovina se plaća pri preuzimanju
     if (order.paymentStatus === "unpaid") order.paymentStatus = "paid";
     await order.save();
 

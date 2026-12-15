@@ -15,7 +15,7 @@ const load = (key) => {
 
 const round = (number) => Math.round(number * 100) / 100;
 
-// Korpa se čuva u pregledaču, posebna za svakog korisnika
+// Korpa u localStorage, posebno za svakog korisnika
 export const CartProvider = ({ children }) => {
     const { user } = useAuth();
     const key = user ? `cart-${user.id}` : null;
@@ -23,7 +23,7 @@ export const CartProvider = ({ children }) => {
     const [items, setItems] = useState([]);
     const [loadedKey, setLoadedKey] = useState(null);
 
-    // Pri prijavi ili odjavi učitava se korpa tog korisnika
+    // Prijava/odjava -> učitava se korpa tog korisnika
     if (key !== loadedKey) {
         setLoadedKey(key);
         setItems(key ? load(key) : []);
@@ -34,7 +34,7 @@ export const CartProvider = ({ children }) => {
         if (key) localStorage.setItem(key, JSON.stringify(next));
     };
 
-    // Za prikaz se pamti samo ono što korpa koristi; cene i uslove na kraju proverava server
+    // Samo ono što treba za prikaz, cene ionako proverava server
     const addItem = (product) => {
         const step = quantityStep(product.unit);
         const existing = items.find((item) => item.product._id === product._id);

@@ -14,7 +14,7 @@ const FIELDS = [
     "offersOnlinePayment"
 ];
 
-// Prepisuje samo dozvoljena polja koja su poslata (prodavca niko ne može sam da zada)
+// Samo dozvoljena polja (seller ne može da se pošalje)
 const applyData = (product, req) => {
     const body = req.body || {};
 
@@ -29,9 +29,9 @@ const applyData = (product, req) => {
     if (req.file) product.image = `/uploads/${req.file.filename}`;
 };
 
-// Pravi uslov za bazu od parametara iz adrese (npr. ?search=med&city=cacak)
+// Filter za bazu, npr. ?search=med&city=cacak
 const buildFilter = (query) => {
-    // Prihvata se samo tekst (ponovljen parametar stiže kao niz)
+    // Samo tekst (ponovljen parametar dolazi kao niz)
     const getText = (value) => (typeof value === "string" ? value.trim().slice(0, 100) : "");
 
     const search = getText(query.search);
@@ -46,14 +46,14 @@ const buildFilter = (query) => {
     return filter;
 };
 
-// Javno se o prodavcu prikazuju samo ime i mesto; blokiran prodavac postaje null
+// Javno samo ime i mesto prodavca, blokiran prodavac je null
 export const PUBLIC_SELLER = {
     path: "seller",
     select: "name city",
     match: { isBlocked: { $ne: true } }
 };
 
-// Svi oglasi uz pretragu i filtere (dostupno i gostima)
+// Svi oglasi, sa pretragom i filterima
 export const getProducts = async (req, res) => {
     // Oglasi blokiranih prodavaca se ne prikazuju
     const blockedIds = await User.distinct("_id", { isBlocked: true });
@@ -61,7 +61,7 @@ export const getProducts = async (req, res) => {
 
     const query = Product.find(filter).populate(PUBLIC_SELLER).sort({ createdAt: -1 });
 
-    // Opciono samo prvih nekoliko (npr. ?limit=4 za početnu stranu)
+    // ?limit=4 za početnu
     const limit = Number(req.query.limit);
     if (Number.isInteger(limit) && limit > 0 && limit <= 50) query.limit(limit);
 
@@ -115,7 +115,7 @@ export const updateProduct = async (req, res) => {
     applyData(product, req);
     await product.save();
 
-    // Stara slika se briše tek kada je izmena uspešno sačuvana
+    // Stara slika se briše tek posle uspešne izmene
     if (req.file) {
         await deleteImage(oldImage);
     }

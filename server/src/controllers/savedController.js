@@ -2,14 +2,14 @@ import Product from "../models/Product.js";
 import User from "../models/User.js";
 import { PUBLIC_SELLER } from "./productController.js";
 
-// Sačuvani oglasi prijavljenog korisnika (obrisani oglasi se sami izostavljaju)
+// Sačuvani oglasi (obrisani se ne vraćaju)
 export const getSaved = async (req, res) => {
     const user = await User.findById(req.user._id).populate({
         path: "savedProducts",
         populate: PUBLIC_SELLER
     });
 
-    // Oglasi blokiranih prodavaca se izostavljaju
+    // Bez oglasa blokiranih prodavaca
     res.json({ products: user.savedProducts.filter((product) => product.seller) });
 };
 

@@ -8,7 +8,7 @@ const SellerRating = ({ sellerId, canRate }) => {
     const [updated, setUpdated] = useState(null);
     const [error, setError] = useState("");
 
-    // Posle ocenjivanja važe novi brojevi koje vrati server
+    // Posle ocenjivanja brojevi dolaze sa servera
     const counts = updated || stats.data;
     const myRating = updated ? updated.myRating : mine.data?.myRating;
 

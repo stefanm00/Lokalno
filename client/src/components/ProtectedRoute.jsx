@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from "react-router";
 import { useAuth } from "../context/AuthContext.jsx";
 
-// Stranice dostupne samo prijavljenim korisnicima (uz admin, samo administratoru)
+// Samo za prijavljene (sa admin samo za administratora)
 const ProtectedRoute = ({ admin = false, children }) => {
     const { user, loading } = useAuth();
     const location = useLocation();
@@ -9,11 +9,11 @@ const ProtectedRoute = ({ admin = false, children }) => {
     if (loading) return <p>Učitavanje...</p>;
 
     if (!user) {
-        // Pamti se tražena stranica da se korisnik posle prijave vrati na nju
+        // Posle prijave se vraća na ovu stranicu
         return <Navigate to="/prijava" replace state={{ from: location.pathname }} />;
     }
 
-    // Server svakako proverava ulogu, ovde se samo ne prikazuje stranica
+    // Ulogu proverava i server
     if (admin && user.role !== "admin") {
         return <p className="error">Ova stranica je dostupna samo administratoru.</p>;
     }

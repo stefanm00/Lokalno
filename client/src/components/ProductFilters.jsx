@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router";
 import { CATEGORIES } from "../constants.js";
 
-// Filteri se čuvaju u adresi, pa rade dugme "nazad" i deljenje linka
+// Filteri su u adresi, pa radi i dugme "nazad"
 const ProductFilters = () => {
     const [searchParams, setSearchParams] = useSearchParams();
 

@@ -1,4 +1,4 @@
-// Viber i WhatsApp traže broj sa pozivnim brojem države (063... postaje 38163...)
+// Za Viber i WhatsApp: 063... -> 38163...
 export const toInternational = (phone) => {
     const digits = phone.replace(/\D/g, "");
 

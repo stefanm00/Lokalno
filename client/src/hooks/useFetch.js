@@ -3,7 +3,7 @@ import { apiRequest } from "../api.js";
 
 const START = { data: null, error: "", loading: true };
 
-// Učitava podatke sa zadate putanje i ponovo ih učitava kada se putanja promeni
+// GET zahtev, ponavlja se kad se promeni putanja
 const useFetch = (path) => {
     const [state, setState] = useState(START);
 
@@ -27,7 +27,7 @@ const useFetch = (path) => {
                 }
             });
 
-        // Prekida prethodni zahtev da stari odgovor ne bi pregazio novi
+        // Prekid starog zahteva, da ne pregazi novi odgovor
         return () => controller.abort();
     }, [path]);
 

@@ -10,7 +10,7 @@ import {
 } from "../constants.js";
 import useFetch from "../hooks/useFetch.js";
 
-// Dugmad koja kupac i prodavac vide, u zavisnosti od statusa narudžbine
+// Dugmad po statusu narudžbine
 const BUYER_ACTIONS = [
     { action: "cancel", text: "Otkaži", status: "pending", confirm: "Otkazati narudžbinu?" }
 ];
@@ -21,7 +21,7 @@ const SELLER_ACTIONS = [
     { action: "complete", text: "Označi kao završenu", status: "accepted" }
 ];
 
-// Lista narudžbina: role "buyer" (moje) ili "seller" (primljene)
+// role: "buyer" (moje) ili "seller" (primljene)
 const OrderList = ({ role }) => {
     const path = role === "buyer" ? "/api/orders/mine" : "/api/orders/received";
     const { data, error, loading } = useFetch(path);
@@ -55,7 +55,7 @@ const OrderList = ({ role }) => {
             {actionError && <p className="error">{actionError}</p>}
 
             {data.orders.map((saved) => {
-                // Odgovor na akciju ne sadrži podatke o drugoj strani, pa se menjaju samo statusi
+                // Iz odgovora se uzimaju samo novi statusi
                 const order = { ...saved, ...changes[saved._id] };
                 const other = role === "buyer" ? order.seller : order.buyer;
 

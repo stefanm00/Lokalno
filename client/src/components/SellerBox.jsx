@@ -3,7 +3,6 @@ import { useAuth } from "../context/AuthContext.jsx";
 import SellerContact from "./SellerContact.jsx";
 import SellerRating from "./SellerRating.jsx";
 
-// Podaci o prodavcu na stranici oglasa
 const SellerBox = ({ seller }) => {
     const { user, loading } = useAuth();
     const location = useLocation();

@@ -13,7 +13,7 @@ const EditProductPage = () => {
     if (loading) return <p>Učitavanje...</p>;
     if (error) return <p className="error">{error}</p>;
 
-    // Server svakako proverava vlasnika, ovde se samo ne prikazuje forma
+    // Vlasnika proverava i server
     if (data.product.seller?._id !== user.id) {
         return <p className="error">Možete menjati samo svoje oglase.</p>;
     }

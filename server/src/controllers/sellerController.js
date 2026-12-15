@@ -1,7 +1,7 @@
 import Rating from "../models/Rating.js";
 import User from "../models/User.js";
 
-// Vraća prodavca ili šalje 404 (blokirani se ne prikazuju)
+// Prodavac ili 404 (i za blokirane)
 const findSeller = async (req, res) => {
     const seller = await User.findById(req.params.id);
 
@@ -22,7 +22,7 @@ const countRatings = async (sellerId) => {
     return { likes, dislikes };
 };
 
-// Javni podaci o prodavcu (dostupno i gostima)
+// Javni podaci o prodavcu
 export const getSeller = async (req, res) => {
     const seller = await findSeller(req, res);
     if (!seller) return;

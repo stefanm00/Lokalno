@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-// Forma sa porukom o grešci i zaključanim dugmetom dok traje slanje
+// Forma sa greškom i zaključanim dugmetom dok se šalje
 const SubmitForm = ({ onSubmit, buttonText, children }) => {
     const [error, setError] = useState("");
     const [sending, setSending] = useState(false);

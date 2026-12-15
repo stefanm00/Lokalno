@@ -12,21 +12,21 @@ export const CATEGORIES = {
 
 export const UNITS = ["kg", "l", "kom", "pakovanje"];
 
-// Najviše dve decimale (npr. 0,5 kg × 12,35 din)
+// Najviše dve decimale
 export const formatMoney = (amount) =>
     `${amount.toLocaleString("sr-Latn-RS", { maximumFractionDigits: 2 })} din`;
 
 export const formatPrice = (product) => `${formatMoney(product.price)} / ${product.unit}`;
 
-// Količina sa decimalnim zarezom (1,5 kg)
+// 1.5 -> 1,5 kg
 export const formatQuantity = (quantity, unit) => `${quantity.toLocaleString("sr-Latn-RS")} ${unit}`;
 
-// Korak za količinu: težina i zapremina po pola, ostalo po komad
+// kg i l po pola, ostalo po komad
 export const quantityStep = (unit) => (unit === "kg" || unit === "l" ? 0.5 : 1);
 
 export const MAX_QUANTITY = 1000;
 
-// Nazivi iz server/src/models/Order.js
+// Statusi iz modela Order
 export const STATUS_LABELS = {
     pending: "Na čekanju",
     accepted: "Prihvaćena",

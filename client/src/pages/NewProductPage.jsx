@@ -7,7 +7,7 @@ const NewProductPage = () => {
     const { user } = useAuth();
     const navigate = useNavigate();
 
-    // Šalje se FormData jer uz podatke ide i fajl
+    // FormData zbog slike
     const createProduct = async (formData) => {
         await apiRequest("/api/products", { method: "POST", body: formData });
         navigate("/moji-oglasi");

@@ -5,12 +5,12 @@ export const notFound = (req, res, next) => {
     next(error);
 };
 
-// Centralna obrada svih grešaka (4 parametra označavaju Express-u da je ovo error handler)
+// Obrada svih grešaka (Express ga prepoznaje po 4 parametra)
 export const errorHandler = (err, req, res, next) => {
     let statusCode = err.statusCode || err.status || 500;
     let message = err.message;
 
-    // Ove greške iz Mongoose-a i multer-a su greška korisnika, ne servera
+    // Loši podaci od korisnika -> 400
     if (err.name === "ValidationError") {
         statusCode = 400;
         message = Object.values(err.errors).map((e) => e.message).join(" ");
@@ -34,7 +34,7 @@ export const errorHandler = (err, req, res, next) => {
             : "Slika nije ispravno poslata.";
     }
 
-    // Neočekivane greške ispisujemo u terminal, a korisniku ne otkrivamo detalje
+    // Greška servera ide u terminal, korisniku bez detalja
     if (statusCode >= 500) {
         console.error(err);
     }

@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import User from "../models/User.js";
 import generateToken from "../utils/generateToken.js";
 
-// Podaci o korisniku koji smeju da se pošalju klijentu
+// Šta se šalje klijentu (bez lozinke)
 const userData = (user) => ({
     id: user._id,
     name: user.name,
@@ -12,9 +12,9 @@ const userData = (user) => ({
     role: user.role
 });
 
-// Registracija novog korisnika
+// Registracija
 export const register = async (req, res) => {
-    // Uzimamo samo dozvoljena polja, da niko ne može sam sebi da dodeli ulogu admina
+    // Samo ova polja, da niko sebi ne dodeli ulogu admina
     const { name, email, password, phone, city } = req.body || {};
 
     if (typeof password !== "string" || password.length < 6) {
@@ -34,7 +34,7 @@ export const register = async (req, res) => {
         return;
     }
 
-    // U bazu se upisuje samo heš lozinke
+    // Hešovanje lozinke
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
@@ -52,7 +52,7 @@ export const register = async (req, res) => {
     });
 };
 
-// Prijava korisnika
+// Prijava
 export const login = async (req, res) => {
     const { email, password } = req.body || {};
 
@@ -63,7 +63,7 @@ export const login = async (req, res) => {
 
     const user = await User.findOne({ email: email.trim().toLowerCase() }).select("+password");
 
-    // Ista poruka u oba slučaja, da se ne otkriva koji emailovi postoje
+    // Ista poruka, da se ne vidi koji email postoji
     if (!user || !(await bcrypt.compare(password, user.password))) {
         res.status(401).json({ message: "Pogrešan email ili lozinka." });
         return;

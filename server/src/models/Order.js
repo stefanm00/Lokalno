@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 export const STATUSES = ["pending", "accepted", "rejected", "cancelled", "completed"];
 
-// Stavka čuva kopiju naziva i cene, da narudžbina ostane ista i kada se oglas izmeni ili obriše
+// Kopija naziva i cene, za slučaj da se oglas kasnije izmeni ili obriše
 const orderItemSchema = new mongoose.Schema(
     {
         product: {
@@ -62,7 +62,7 @@ const orderSchema = new mongoose.Schema(
             trim: true,
             maxlength: [200, "Adresa može imati najviše 200 karaktera."]
         },
-        // Telefon kupca, da prodavac može da ga kontaktira
+        // Telefon kupca za prodavca
         phone: {
             type: String,
             required: [true, "Telefon je obavezan."],
@@ -79,7 +79,7 @@ const orderSchema = new mongoose.Schema(
             enum: { values: ["cash", "online"], message: "Način plaćanja nije ispravan." },
             default: "cash"
         },
-        // Plaćanje je simulacija: online narudžbina se odmah vodi kao plaćena
+        // Simulacija plaćanja
         paymentStatus: {
             type: String,
             enum: ["unpaid", "paid", "refunded"],
@@ -91,7 +91,7 @@ const orderSchema = new mongoose.Schema(
             default: "pending"
         }
     },
-    // optimisticConcurrency: ako dva zahteva istovremeno menjaju narudžbinu, drugi ne prolazi
+    // optimisticConcurrency - od dva istovremena zahteva drugi ne prolazi
     { timestamps: true, optimisticConcurrency: true }
 );
 

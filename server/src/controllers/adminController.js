@@ -35,7 +35,7 @@ export const setBlocked = async (req, res) => {
         return;
     }
 
-    // Time je pokriveno i da admin ne može da blokira sam sebe
+    // Ovo pokriva i to da admin ne blokira sam sebe
     if (user.role === "admin") {
         res.status(400).json({ message: "Administrator ne može biti blokiran." });
         return;
@@ -43,7 +43,7 @@ export const setBlocked = async (req, res) => {
 
     await User.updateOne({ _id: user._id }, { isBlocked: blocked });
 
-    // Narudžbine blokiranog korisnika koje čekaju se otkazuju, a plaćene vraćaju
+    // Otkazivanje narudžbina na čekanju (plaćene se vraćaju)
     if (blocked) {
         const pending = { status: "pending", $or: [{ buyer: user._id }, { seller: user._id }] };
 
@@ -57,7 +57,7 @@ export const setBlocked = async (req, res) => {
     });
 };
 
-// Svi oglasi, i oni čiji su prodavci blokirani (brisanje ide preko DELETE /api/products/:id)
+// Svi oglasi, i od blokiranih prodavaca
 export const getAllProducts = async (req, res) => {
     const products = await Product.find()
         .populate("seller", "name email isBlocked")

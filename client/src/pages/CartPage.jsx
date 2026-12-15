@@ -23,7 +23,7 @@ const CartPage = () => {
         );
     }
 
-    // Dostava i online plaćanje su moguće samo ako ih nude svi proizvodi u korpi
+    // Dostava i online plaćanje samo ako ih nude svi proizvodi
     const canDeliver = items.every((item) => item.product.offersDelivery);
     const canPayOnline = items.every((item) => item.product.offersOnlinePayment);
     const deliveryMethod = canDeliver ? delivery : "pickup";
@@ -32,7 +32,7 @@ const CartPage = () => {
     const total = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
     const sellerCount = new Set(items.map((item) => item.product.seller._id)).size;
 
-    // Prihvata se samo ispravna količina (kg i l po pola, ostalo u celim komadima)
+    // Samo ispravna količina (vidi quantityStep)
     const handleQuantity = (item, value) => {
         const quantity = Number(value);
         const step = quantityStep(item.product.unit);
@@ -84,7 +84,7 @@ const CartPage = () => {
                                 step={step}
                                 defaultValue={item.quantity}
                                 onChange={(e) => handleQuantity(item, e.target.value)}
-                                // Neispravan unos se pri izlasku iz polja vraća na količinu iz korpe
+                                // Neispravan unos se vraća na staru količinu
                                 onBlur={(e) => { e.target.value = item.quantity; }}
                             />
                         </label>

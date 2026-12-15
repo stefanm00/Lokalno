@@ -20,7 +20,7 @@ const AdminProducts = () => {
             matchesSearch(search, product.name, product.city, product.seller?.name)
     );
 
-    // Brisanje ide preko iste rute kao za vlasnika; server dozvoljava i adminu
+    // Ista ruta kao za vlasnika, server dozvoljava i adminu
     const handleDelete = async (product) => {
         if (!window.confirm(`Obrisati oglas "${product.name}"?`)) return;
 

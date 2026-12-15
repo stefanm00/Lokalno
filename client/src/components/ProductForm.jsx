@@ -4,7 +4,7 @@ import { CATEGORIES, UNITS } from "../constants.js";
 import LocationPicker from "./LocationPicker.jsx";
 import SubmitForm from "./SubmitForm.jsx";
 
-// Ista forma služi za dodavanje i za izmenu oglasa
+// Forma za novi oglas i za izmenu
 const ProductForm = ({ product, defaultCity, onSubmit, buttonText }) => {
     const [delivery, setDelivery] = useState(product?.offersDelivery || false);
     const [onlinePayment, setOnlinePayment] = useState(product?.offersOnlinePayment || false);
@@ -18,7 +18,7 @@ const ProductForm = ({ product, defaultCity, onSubmit, buttonText }) => {
     };
 
     const handleSubmit = (values, formData) => {
-        // Neoznačeno polje se inače ne šalje, pa server ne bi znao da je isključeno
+        // Neoznačen checkbox se ne šalje, zato se postavlja ručno
         formData.set("offersDelivery", delivery);
         formData.set("offersOnlinePayment", delivery && onlinePayment);
 

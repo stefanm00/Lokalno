@@ -6,7 +6,7 @@ const VARIANTS = {
     dj: "(?:dj|đ)"
 };
 
-// Pravi izraz za pretragu koji ne razlikuje velika/mala slova ni kvačice
+// Regex koji ne gleda velika/mala slova ni kvačice
 export const buildSearchRegex = (text, exact = false) => {
     const pattern = text
         .toLowerCase()

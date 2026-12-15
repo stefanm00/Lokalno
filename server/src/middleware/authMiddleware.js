@@ -29,7 +29,7 @@ export const protect = async (req, res, next) => {
     }
 
     if (user.isBlocked) {
-        // Šifra omogućava klijentu da prepozna blokadu i odjavi korisnika
+        // Po code klijent zna da treba da odjavi korisnika
         res.status(403).json({ message: "Vaš nalog je blokiran.", code: "ACCOUNT_BLOCKED" });
         return;
     }

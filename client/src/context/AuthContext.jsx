@@ -3,12 +3,12 @@ import { apiRequest, getToken, removeToken, saveToken, setSessionEndHandler } fr
 
 const AuthContext = createContext(null);
 
-// Čuva podatke o prijavljenom korisniku i deli ih celoj aplikaciji
+// Prijavljeni korisnik, dostupan u celoj aplikaciji
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(() => Boolean(getToken()));
 
-    // Ako postoji sačuvan token, proverava se na serveru
+    // Provera sačuvanog tokena
     useEffect(() => {
         if (!getToken()) return;
 
@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }) => {
             })
             .catch((error) => {
                 if (controller.signal.aborted) return;
-                // Token se briše samo ako ga je server odbio, ne i kada server ne radi
+                // Token se briše samo ako ga je server odbio (ne kad server ne radi)
                 if (error.status === 401 || error.status === 403) removeToken();
                 setLoading(false);
             });
@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }) => {
         return () => controller.abort();
     }, []);
 
-    // Svaki zahtev koji server odbije zbog tokena odjavljuje korisnika
+    // Odjava kad server odbije token
     useEffect(() => {
         setSessionEndHandler(() => {
             removeToken();

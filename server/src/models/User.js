@@ -19,7 +19,7 @@ const userSchema = new mongoose.Schema(
         password: {
             type: String,
             required: [true, "Lozinka je obavezna."],
-            select: false // lozinka se ne vraća iz baze osim ako se izričito zatraži
+            select: false // ne vraća se, osim uz .select("+password")
         },
         phone: {
             type: String,

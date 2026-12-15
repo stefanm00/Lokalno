@@ -3,7 +3,7 @@ import AdminProducts from "../components/AdminProducts.jsx";
 import AdminUsers from "../components/AdminUsers.jsx";
 
 const AdminPage = () => {
-    // Izabrana kartica je u adresi (?prikaz=oglasi), pa ostaje i posle osvežavanja
+    // Kartica je u adresi (?prikaz=oglasi) da ostane posle osvežavanja
     const [searchParams, setSearchParams] = useSearchParams();
     const tab = searchParams.get("prikaz") === "oglasi" ? "oglasi" : "korisnici";
 
