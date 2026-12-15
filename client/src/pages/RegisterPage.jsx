@@ -14,7 +14,7 @@ const RegisterPage = () => {
             <SubmitForm onSubmit={register} buttonText="Registruj se">
                 <label>
                     Ime i prezime
-                    <input name="name" required />
+                    <input name="name" maxLength={100} required />
                 </label>
                 <label>
                     Email
@@ -26,11 +26,11 @@ const RegisterPage = () => {
                 </label>
                 <label>
                     Telefon
-                    <input name="phone" type="tel" />
+                    <input name="phone" type="tel" maxLength={30} />
                 </label>
                 <label>
                     Mesto
-                    <input name="city" />
+                    <input name="city" maxLength={100} />
                 </label>
             </SubmitForm>
             <p>Već imate nalog? <Link to="/prijava" state={location.state}>Prijavite se</Link></p>

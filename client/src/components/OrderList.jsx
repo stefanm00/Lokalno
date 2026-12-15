@@ -5,7 +5,8 @@ import {
     PAYMENT_LABELS,
     PAYMENT_STATUS_LABELS,
     STATUS_LABELS,
-    formatMoney
+    formatMoney,
+    formatQuantity
 } from "../constants.js";
 import useFetch from "../hooks/useFetch.js";
 
@@ -71,7 +72,7 @@ const OrderList = ({ role }) => {
                         <ul>
                             {order.items.map((item) => (
                                 <li key={item.product || item.name}>
-                                    {item.name} × {item.quantity} {item.unit} ({formatMoney(item.price)} / {item.unit})
+                                    {item.name} × {formatQuantity(item.quantity, item.unit)} ({formatMoney(item.price)} / {item.unit})
                                 </li>
                             ))}
                         </ul>

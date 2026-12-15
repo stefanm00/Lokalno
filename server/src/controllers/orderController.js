@@ -34,6 +34,12 @@ const parseItems = (items) => {
 
 const roundMoney = (value) => Math.round(value * 100) / 100;
 
+// Težina i zapremina se naručuju po pola, ostalo samo u celim komadima (isto kao na klijentu)
+const isValidQuantity = (quantity, unit) => {
+    const step = unit === "kg" || unit === "l" ? 0.5 : 1;
+    return Number.isInteger(quantity / step);
+};
+
 // Pravi narudžbine iz korpe: po jedna za svakog prodavca
 export const createOrders = async (req, res) => {
     const { deliveryMethod = "pickup", paymentMethod = "cash", address, phone, note } = req.body || {};
@@ -82,6 +88,13 @@ export const createOrders = async (req, res) => {
             return;
         }
 
+        const quantity = quantities.get(product._id.toString());
+
+        if (!isValidQuantity(quantity, product.unit)) {
+            fail(res, 400, `Količina za proizvod "${product.name}" nije ispravna.`);
+            return;
+        }
+
         const sellerId = product.seller._id.toString();
         if (!groups.has(sellerId)) groups.set(sellerId, []);
 
@@ -90,7 +103,7 @@ export const createOrders = async (req, res) => {
             name: product.name,
             price: product.price,
             unit: product.unit,
-            quantity: quantities.get(product._id.toString())
+            quantity
         });
     }
 

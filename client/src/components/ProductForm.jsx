@@ -40,7 +40,7 @@ const ProductForm = ({ product, defaultCity, onSubmit, buttonText }) => {
             </label>
             <label>
                 Cena (din)
-                <input name="price" type="number" min="1" step="any" defaultValue={product?.price} required />
+                <input name="price" type="number" min="1" step="0.01" defaultValue={product?.price} required />
             </label>
             <label>
                 Jedinica mere
@@ -61,7 +61,7 @@ const ProductForm = ({ product, defaultCity, onSubmit, buttonText }) => {
             </label>
             <label>
                 Mesto
-                <input name="city" defaultValue={product?.city || defaultCity} required />
+                <input name="city" maxLength={100} defaultValue={product?.city || defaultCity} required />
             </label>
             <p className="hint">Kliknite na mapu da izaberete lokaciju.</p>
             <LocationPicker lat={lat} lng={lng} onPick={pickLocation} />

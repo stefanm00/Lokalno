@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { formatQuantity } from "../constants.js";
 import { useCart } from "../context/CartContext.jsx";
 
 const AddToCartButton = ({ product }) => {
@@ -10,7 +11,7 @@ const AddToCartButton = ({ product }) => {
             <button type="button" onClick={() => addItem(product)}>
                 {inCart ? "Dodaj još" : "Dodaj u korpu"}
             </button>
-            {inCart && <Link to="/korpa">U korpi: {inCart.quantity} {product.unit}</Link>}
+            {inCart && <Link to="/korpa">U korpi: {formatQuantity(inCart.quantity, product.unit)}</Link>}
         </div>
     );
 };

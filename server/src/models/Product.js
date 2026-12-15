@@ -45,7 +45,8 @@ const productSchema = new mongoose.Schema(
         city: {
             type: String,
             required: [true, "Mesto je obavezno."],
-            trim: true
+            trim: true,
+            maxlength: [100, "Mesto može imati najviše 100 karaktera."]
         },
         // Koordinate za prikaz na mapi
         location: {

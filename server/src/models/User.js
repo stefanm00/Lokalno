@@ -5,7 +5,8 @@ const userSchema = new mongoose.Schema(
         name: {
             type: String,
             required: [true, "Ime je obavezno."],
-            trim: true
+            trim: true,
+            maxlength: [100, "Ime može imati najviše 100 karaktera."]
         },
         email: {
             type: String,
@@ -22,11 +23,13 @@ const userSchema = new mongoose.Schema(
         },
         phone: {
             type: String,
-            trim: true
+            trim: true,
+            maxlength: [30, "Telefon nije ispravan."]
         },
         city: {
             type: String,
-            trim: true
+            trim: true,
+            maxlength: [100, "Mesto može imati najviše 100 karaktera."]
         },
         role: {
             type: String,

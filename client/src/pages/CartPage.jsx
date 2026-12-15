@@ -32,9 +32,14 @@ const CartPage = () => {
     const total = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
     const sellerCount = new Set(items.map((item) => item.product.seller._id)).size;
 
+    // Prihvata se samo ispravna količina (kg i l po pola, ostalo u celim komadima)
     const handleQuantity = (item, value) => {
         const quantity = Number(value);
-        if (quantity > 0 && quantity <= MAX_QUANTITY) setQuantity(item.product._id, quantity);
+        const step = quantityStep(item.product.unit);
+
+        if (quantity > 0 && quantity <= MAX_QUANTITY && Number.isInteger(quantity / step)) {
+            setQuantity(item.product._id, quantity);
+        }
     };
 
     const handleSubmit = async (values) => {
@@ -79,6 +84,8 @@ const CartPage = () => {
                                 step={step}
                                 defaultValue={item.quantity}
                                 onChange={(e) => handleQuantity(item, e.target.value)}
+                                // Neispravan unos se pri izlasku iz polja vraća na količinu iz korpe
+                                onBlur={(e) => { e.target.value = item.quantity; }}
                             />
                         </label>
                         <p className="price">{formatMoney(product.price * item.quantity)}</p>
