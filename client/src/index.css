@@ -192,6 +192,10 @@ button.secondary {
     color: #b00020;
 }
 
+.success {
+    color: #2f6b2f;
+}
+
 .details {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

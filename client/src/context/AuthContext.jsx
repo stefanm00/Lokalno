@@ -54,8 +54,14 @@ export const AuthProvider = ({ children }) => {
         setUser(null);
     };
 
+    // Posle izmene profila -> novi podaci svuda u aplikaciji
+    const updateProfile = async (values) => {
+        const data = await apiRequest("/api/auth/me", { method: "PUT", body: JSON.stringify(values) });
+        setUser(data.user);
+    };
+
     return (
-        <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+        <AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile }}>
             {children}
         </AuthContext.Provider>
     );
