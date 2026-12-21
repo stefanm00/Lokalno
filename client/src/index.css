@@ -41,7 +41,78 @@ a {
 }
 
 .navbar nav a {
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
     color: #fff;
+    text-decoration: none;
+}
+
+/* Klasu active dodaje NavLink na trenutnoj stranici */
+.navbar nav a:hover,
+.navbar nav a.active {
+    border-bottom-color: #fff;
+}
+
+.account {
+    position: relative;
+}
+
+.account-button {
+    display: flex;
+    gap: 6px;
+    border-color: #fff;
+}
+
+.account-name {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* z-index veći od Leaflet kontrola (1000) */
+.account-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1100;
+    width: 220px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #e0e4dc;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.account-menu p {
+    margin: 8px 0 0;
+    padding: 8px 10px 4px;
+    border-top: 1px solid #e0e4dc;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.navbar .account-menu a,
+.account-menu button {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: #222;
+    text-align: left;
+}
+
+.navbar .account-menu a:hover,
+.navbar .account-menu a.active,
+.account-menu button:hover {
+    background: #e8ece4;
+}
+
+.account-menu button {
+    margin-top: 8px;
+    color: #b00020;
 }
 
 .form {
@@ -378,4 +449,17 @@ button.secondary {
 
 .steps h3 {
     margin-top: 0;
+}
+
+/* Telefon: nalog pored logoa, linkovi u drugom redu */
+@media (max-width: 640px) {
+    .navbar .container {
+        position: relative;
+    }
+
+    .account {
+        position: absolute;
+        top: 0;
+        right: 16px;
+    }
 }

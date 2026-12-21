@@ -1,9 +1,10 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
+import AccountMenu from "./AccountMenu.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 
 const Navbar = () => {
-    const { user, loading, logout } = useAuth();
+    const { user, loading } = useAuth();
     const { items } = useCart();
 
     return (
@@ -12,28 +13,20 @@ const Navbar = () => {
                 <Link to="/" className="logo">Lokalno</Link>
 
                 <nav>
-                    <Link to="/prodavnica">Prodavnica</Link>
-                    <Link to="/mapa">Mapa</Link>
-                    <Link to="/o-sajtu">O sajtu</Link>
+                    <NavLink to="/prodavnica">Prodavnica</NavLink>
+                    <NavLink to="/mapa">Mapa</NavLink>
+                    <NavLink to="/o-sajtu">O sajtu</NavLink>
 
                     {!loading && (
                         user ? (
                             <>
-                                <Link to="/sacuvani">Sačuvani</Link>
-                                <Link to="/korpa">Korpa{items.length > 0 && ` (${items.length})`}</Link>
-                                <Link to="/narudzbine">Narudžbine</Link>
-                                <Link to="/primljene-narudzbine">Primljene</Link>
-                                <Link to="/moji-oglasi">Moji oglasi</Link>
-                                {user.role === "admin" && <Link to="/admin">Admin</Link>}
-                                <Link to="/nalog">{user.name}</Link>
-                                <button type="button" className="secondary" onClick={logout}>
-                                    Odjavi se
-                                </button>
+                                <NavLink to="/korpa">Korpa{items.length > 0 && ` (${items.length})`}</NavLink>
+                                <AccountMenu />
                             </>
                         ) : (
                             <>
-                                <Link to="/prijava">Prijava</Link>
-                                <Link to="/registracija">Registracija</Link>
+                                <NavLink to="/prijava">Prijava</NavLink>
+                                <NavLink to="/registracija">Registracija</NavLink>
                             </>
                         )
                     )}
