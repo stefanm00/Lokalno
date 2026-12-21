@@ -9,13 +9,17 @@ const ProductsPage = () => {
 
     return (
         <>
-            <h1>Oglasi</h1>
-            <p><Link to={`/mapa?${searchParams}`}>Prikaži na mapi</Link></p>
+            <div className="page-head">
+                <h1>Prodavnica</h1>
+                <Link to={`/mapa?${searchParams}`} className="button secondary">Prikaži na mapi</Link>
+            </div>
             <ProductFilters />
 
             {loading && <p>Učitavanje...</p>}
             {error && <p className="error">{error}</p>}
             {data && data.products.length === 0 && <p>Nema oglasa za zadate uslove.</p>}
+
+            {data && data.products.length > 0 && <p className="muted">Broj oglasa: {data.products.length}</p>}
 
             {data && (
                 <div className="grid">

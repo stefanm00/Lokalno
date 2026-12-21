@@ -69,4 +69,4 @@ Postojeći nalog se može napraviti administratorom (iz foldera `server`):
 npm run make-admin -- email@primer.com
 ```
 
-Posle toga treba osvežiti stranicu i u meniju se pojavi Admin.
+Posle toga treba osvežiti stranicu i u meniju naloga se pojavi Administracija.

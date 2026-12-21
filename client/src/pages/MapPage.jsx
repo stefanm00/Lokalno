@@ -9,8 +9,10 @@ const MapPage = () => {
 
     return (
         <>
-            <h1>Mapa</h1>
-            <p><Link to={`/prodavnica?${searchParams}`}>Prikaži kao listu</Link></p>
+            <div className="page-head">
+                <h1>Mapa</h1>
+                <Link to={`/prodavnica?${searchParams}`} className="button secondary">Prikaži kao listu</Link>
+            </div>
             <ProductFilters />
 
             {loading && <p>Učitavanje...</p>}

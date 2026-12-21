@@ -22,14 +22,20 @@ const ProductFilters = () => {
             <input
                 name="search"
                 placeholder="Naziv proizvoda"
+                aria-label="Naziv proizvoda"
                 defaultValue={searchParams.get("search") || ""}
             />
             <input
                 name="city"
                 placeholder="Mesto"
+                aria-label="Mesto"
                 defaultValue={searchParams.get("city") || ""}
             />
-            <select name="category" defaultValue={searchParams.get("category") || ""}>
+            <select
+                name="category"
+                aria-label="Kategorija"
+                defaultValue={searchParams.get("category") || ""}
+            >
                 <option value="">Sve kategorije</option>
                 {Object.entries(CATEGORIES).map(([value, label]) => (
                     <option key={value} value={value}>{label}</option>

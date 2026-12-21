@@ -166,11 +166,31 @@ a {
     text-decoration: none;
 }
 
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 12px;
+    margin-bottom: 16px;
+}
+
 .filters {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 20px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e0e4dc;
+    border-radius: 8px;
+}
+
+/* Polja popunjavaju red, dugmad ostaju svoje širine */
+.filters input,
+.filters select {
+    flex: 1 1 180px;
+    min-width: 0;
 }
 
 input,
@@ -232,6 +252,11 @@ button.secondary {
     overflow: hidden;
     color: inherit;
     text-decoration: none;
+    transition: box-shadow 0.15s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 .card img {
@@ -248,6 +273,15 @@ button.secondary {
 .card-body h3,
 .card-body p {
     margin: 0 0 6px;
+}
+
+.card-body h3 {
+    overflow-wrap: anywhere;
+}
+
+.card-body .card-category {
+    color: #666;
+    font-size: 0.85rem;
 }
 
 .price {
@@ -461,5 +495,19 @@ button.secondary {
         position: absolute;
         top: 0;
         right: 16px;
+    }
+
+    .navbar nav {
+        gap: 10px;
+        font-size: 0.95rem;
+    }
+
+    .filters input,
+    .filters select {
+        flex-basis: 100%;
+    }
+
+    .filters button {
+        flex: 1;
     }
 }
