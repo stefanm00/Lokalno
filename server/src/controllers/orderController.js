@@ -132,10 +132,11 @@ export const createOrders = async (req, res) => {
     res.status(201).json({ message: "Narudžbina je poslata.", orders });
 };
 
-// Moje narudžbine (kupac)
+// Moje narudžbine (kupac), sa kontaktom prodavca
 export const getMyOrders = async (req, res) => {
     const orders = await Order.find({ buyer: req.user._id })
-        .populate("seller", "name city")
+        .populate("seller", "name city phone email")
+        .populate("items.product", "_id") // obrisan oglas -> null
         .sort({ createdAt: -1 });
 
     res.json({ orders });
@@ -145,6 +146,7 @@ export const getMyOrders = async (req, res) => {
 export const getReceivedOrders = async (req, res) => {
     const orders = await Order.find({ seller: req.user._id })
         .populate("buyer", "name")
+        .populate("items.product", "_id")
         .sort({ createdAt: -1 });
 
     res.json({ orders });

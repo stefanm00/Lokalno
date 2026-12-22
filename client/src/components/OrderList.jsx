@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { apiRequest } from "../api.js";
 import {
     DELIVERY_LABELS,
@@ -71,8 +72,10 @@ const OrderList = ({ role }) => {
 
                         <ul>
                             {order.items.map((item) => (
-                                <li key={item.product || item.name}>
-                                    {item.name} × {formatQuantity(item.quantity, item.unit)} ({formatMoney(item.price)} / {item.unit})
+                                <li key={item.product?._id || item.name}>
+                                    {/* Link samo ako oglas još postoji */}
+                                    {item.product ? <Link to={`/oglasi/${item.product._id}`}>{item.name}</Link> : item.name}
+                                    {" "}× {formatQuantity(item.quantity, item.unit)} ({formatMoney(item.price)} / {item.unit})
                                 </li>
                             ))}
                         </ul>
@@ -83,6 +86,13 @@ const OrderList = ({ role }) => {
                             Plaćanje: {PAYMENT_LABELS[order.paymentMethod]} ({PAYMENT_STATUS_LABELS[order.paymentStatus]})
                         </p>
                         {role === "seller" && <p>Telefon kupca: <a href={`tel:${order.phone}`}>{order.phone}</a></p>}
+                        {role === "buyer" && other && (
+                            <>
+                                {other.city && <p>Mesto prodavca: {other.city}</p>}
+                                {other.phone && <p>Telefon prodavca: <a href={`tel:${other.phone}`}>{other.phone}</a></p>}
+                                <p>Email prodavca: <a href={`mailto:${other.email}`}>{other.email}</a></p>
+                            </>
+                        )}
                         {order.note && <p>Napomena: {order.note}</p>}
 
                         <div className="row">
