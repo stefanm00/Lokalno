@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Product from "../models/Product.js";
 import User from "../models/User.js";
 import { deleteImage } from "../utils/images.js";
@@ -42,6 +43,12 @@ const buildFilter = (query) => {
     if (search) filter.name = buildSearchRegex(search);
     if (city) filter.city = buildSearchRegex(city, true);
     if (category) filter.category = category;
+
+    // ?ids=id1,id2 -> samo ti oglasi (osvežavanje korpe)
+    if (typeof query.ids === "string") {
+        const ids = query.ids.split(",").filter((id) => mongoose.isValidObjectId(id));
+        filter._id = { $in: ids.slice(0, 50) };
+    }
 
     return filter;
 };

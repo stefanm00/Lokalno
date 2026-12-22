@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { MAX_QUANTITY, quantityStep } from "../constants.js";
+import { MAX_QUANTITY, formatMoney, quantityStep } from "../constants.js";
 import { useAuth } from "./AuthContext.jsx";
 
 const CartContext = createContext(null);
@@ -14,6 +14,18 @@ const load = (key) => {
 };
 
 const round = (number) => Math.round(number * 100) / 100;
+
+// Samo ono što treba za prikaz, cene ionako proverava server
+const toCartProduct = (product) => ({
+    _id: product._id,
+    name: product.name,
+    price: product.price,
+    unit: product.unit,
+    image: product.image,
+    offersDelivery: product.offersDelivery,
+    offersOnlinePayment: product.offersOnlinePayment,
+    seller: { _id: product.seller._id, name: product.seller.name }
+});
 
 // Korpa u localStorage, posebno za svakog korisnika
 export const CartProvider = ({ children }) => {
@@ -34,7 +46,6 @@ export const CartProvider = ({ children }) => {
         if (key) localStorage.setItem(key, JSON.stringify(next));
     };
 
-    // Samo ono što treba za prikaz, cene ionako proverava server
     const addItem = (product) => {
         const step = quantityStep(product.unit);
         const existing = items.find((item) => item.product._id === product._id);
@@ -45,18 +56,38 @@ export const CartProvider = ({ children }) => {
             return;
         }
 
-        const saved = {
-            _id: product._id,
-            name: product.name,
-            price: product.price,
-            unit: product.unit,
-            image: product.image,
-            offersDelivery: product.offersDelivery,
-            offersOnlinePayment: product.offersOnlinePayment,
-            seller: { _id: product.seller._id, name: product.seller.name }
-        };
+        update([...items, { product: toCartProduct(product), quantity: step }]);
+    };
 
-        update([...items, { product: saved, quantity: step }]);
+    // Sveži podaci sa servera -> vraća poruke o promenama
+    const refresh = (products) => {
+        const next = [];
+        const messages = [];
+
+        for (const item of items) {
+            const fresh = products.find((product) => product._id === item.product._id);
+
+            // Obrisan oglas ili blokiran prodavac
+            if (!fresh || !fresh.seller) {
+                messages.push(`"${item.product.name}" više nije dostupan i uklonjen je iz korpe.`);
+                continue;
+            }
+
+            if (fresh.price !== item.product.price) {
+                messages.push(
+                    `Cena za "${fresh.name}" je promenjena: ${formatMoney(item.product.price)} -> ${formatMoney(fresh.price)}.`
+                );
+            }
+
+            // Ako je promenjena jedinica, količina se vraća na najmanju
+            const step = quantityStep(fresh.unit);
+            const quantity = Number.isInteger(item.quantity / step) ? item.quantity : step;
+
+            next.push({ product: toCartProduct(fresh), quantity });
+        }
+
+        update(next);
+        return messages;
     };
 
     const setQuantity = (productId, quantity) =>
@@ -67,7 +98,7 @@ export const CartProvider = ({ children }) => {
     const clear = () => update([]);
 
     return (
-        <CartContext.Provider value={{ items, addItem, setQuantity, removeItem, clear }}>
+        <CartContext.Provider value={{ items, addItem, setQuantity, removeItem, clear, refresh }}>
             {children}
         </CartContext.Provider>
     );

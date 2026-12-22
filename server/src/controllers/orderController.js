@@ -60,7 +60,7 @@ export const createOrders = async (req, res) => {
     const products = await Product.find({ _id: { $in: [...quantities.keys()] } }).populate("seller", "isBlocked");
 
     if (products.length !== quantities.size) {
-        fail(res, 400, "Neki proizvodi iz korpe više ne postoje.");
+        fail(res, 400, "Neki proizvodi iz korpe više ne postoje. Osvežite stranicu.");
         return;
     }
 

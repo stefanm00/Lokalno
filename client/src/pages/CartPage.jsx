@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { apiRequest, API_URL } from "../api.js";
 import SubmitForm from "../components/SubmitForm.jsx";
@@ -8,16 +8,64 @@ import { useCart } from "../context/CartContext.jsx";
 
 const CartPage = () => {
     const { user } = useAuth();
-    const { items, setQuantity, removeItem, clear } = useCart();
+    const { items, setQuantity, removeItem, clear, refresh } = useCart();
     const navigate = useNavigate();
 
     const [delivery, setDelivery] = useState("pickup");
     const [payment, setPayment] = useState("cash");
 
+    const [checking, setChecking] = useState(items.length > 0);
+    const [messages, setMessages] = useState([]);
+    const [refreshError, setRefreshError] = useState("");
+
+    // Pri otvaranju korpe -> sveže cene i dostupnost sa servera
+    useEffect(() => {
+        if (items.length === 0) return;
+
+        const ids = items.map((item) => item.product._id).join(",");
+        const controller = new AbortController();
+
+        apiRequest(`/api/products?ids=${ids}`, { signal: controller.signal })
+            .then((data) => {
+                if (controller.signal.aborted) return;
+                setMessages(refresh(data.products));
+                setChecking(false);
+            })
+            .catch((err) => {
+                if (controller.signal.aborted) return;
+                setRefreshError(`Cene nisu osvežene. ${err.message}`);
+                setChecking(false);
+            });
+
+        return () => controller.abort();
+        // Samo jednom, pri otvaranju stranice
+    }, []);
+
+    if (checking) {
+        return (
+            <>
+                <h1>Korpa</h1>
+                <p>Učitavanje...</p>
+            </>
+        );
+    }
+
+    const notices = (
+        <>
+            {refreshError && <p className="error">{refreshError}</p>}
+            {messages.length > 0 && (
+                <div className="notice">
+                    {messages.map((message, index) => <p key={index}>{message}</p>)}
+                </div>
+            )}
+        </>
+    );
+
     if (items.length === 0) {
         return (
             <>
                 <h1>Korpa</h1>
+                {notices}
                 <p>Korpa je prazna. <Link to="/prodavnica">Pogledajte oglase</Link></p>
             </>
         );
@@ -62,6 +110,7 @@ const CartPage = () => {
     return (
         <>
             <h1>Korpa</h1>
+            {notices}
 
             {items.map((item) => {
                 const { product } = item;
