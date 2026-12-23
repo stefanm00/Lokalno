@@ -17,6 +17,17 @@ const groupByLocation = (products) => {
     return Object.entries(groups);
 };
 
+// Različiti prodavci sa istog markera
+const getSellers = (group) => {
+    const sellers = {};
+
+    for (const product of group) {
+        if (product.seller) sellers[product.seller._id] = product.seller;
+    }
+
+    return Object.values(sellers);
+};
+
 const ProductsMap = ({ products }) => {
     const points = products.map((product) => [product.location.lat, product.location.lng]);
 
@@ -31,7 +42,12 @@ const ProductsMap = ({ products }) => {
                 <MapMarker key={key} position={[group[0].location.lat, group[0].location.lng]}>
                     <Popup>
                         <strong>
-                            {[...new Set(group.map((product) => product.seller?.name))].join(", ")}
+                            {getSellers(group).map((seller, index) => (
+                                <span key={seller._id}>
+                                    {index > 0 && ", "}
+                                    <Link to={`/prodavci/${seller._id}`}>{seller.name}</Link>
+                                </span>
+                            ))}
                         </strong>
                         <div>{group[0].city}</div>
                         {group.map((product) => (

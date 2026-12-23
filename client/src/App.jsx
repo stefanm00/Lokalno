@@ -16,6 +16,7 @@ import SavedProductsPage from "./pages/SavedProductsPage.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import MyOrdersPage from "./pages/MyOrdersPage.jsx";
 import ReceivedOrdersPage from "./pages/ReceivedOrdersPage.jsx";
+import SellerPage from "./pages/SellerPage.jsx";
 import AdminPage from "./pages/AdminPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
@@ -30,6 +31,7 @@ const App = () => {
                     <Route path="/prodavnica" element={<ProductsPage />} />
                     <Route path="/mapa" element={<MapPage />} />
                     <Route path="/oglasi/:id" element={<ProductDetailsPage />} />
+                    <Route path="/prodavci/:id" element={<SellerPage />} />
                     <Route path="/prijava" element={<LoginPage />} />
                     <Route path="/registracija" element={<RegisterPage />} />
                     <Route path="/nalog" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />

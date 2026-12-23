@@ -10,7 +10,7 @@ const SellerBox = ({ seller }) => {
 
     return (
         <section className="seller">
-            <h3>Prodavac: {seller.name}</h3>
+            <h3>Prodavac: <Link to={`/prodavci/${seller._id}`}>{seller.name}</Link></h3>
             <SellerRating sellerId={seller._id} canRate={Boolean(user) && !isMe} />
 
             {user && !isMe && <SellerContact sellerId={seller._id} />}

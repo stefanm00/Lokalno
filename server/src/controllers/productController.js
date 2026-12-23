@@ -66,6 +66,9 @@ export const getProducts = async (req, res) => {
     const blockedIds = await User.distinct("_id", { isBlocked: true });
     const filter = { ...buildFilter(req.query), seller: { $nin: blockedIds } };
 
+    // ?seller=id -> samo oglasi tog prodavca (stranica prodavca)
+    if (mongoose.isValidObjectId(req.query.seller)) filter.seller.$eq = req.query.seller;
+
     const query = Product.find(filter).populate(PUBLIC_SELLER).sort({ createdAt: -1 });
 
     // ?limit=4 za početnu
