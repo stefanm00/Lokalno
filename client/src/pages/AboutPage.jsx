@@ -29,7 +29,7 @@ const AboutPage = () => {
             <ol>
                 <li>Svaki registrovan korisnik može i da prodaje. Oglas dodajete na stranici Moji oglasi.</li>
                 <li>Unesite naziv, cenu, sliku, mesto i lokaciju na mapi, i označite da li nudite dostavu i online plaćanje.</li>
-                <li>Pristigle narudžbine prihvatate ili odbijate na stranici Primljene, a posle isporuke ih označavate kao završene.</li>
+                <li>Pristigle narudžbine prihvatate ili odbijate na stranici Primljene, a posle isporuke ih označavate kao završene. Prihvaćenu narudžbinu možete i da otkažete ako ne možete da je isporučite.</li>
             </ol>
         </>
     );

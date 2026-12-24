@@ -19,7 +19,13 @@ const BUYER_ACTIONS = [
 const SELLER_ACTIONS = [
     { action: "accept", text: "Prihvati", status: "pending" },
     { action: "reject", text: "Odbij", status: "pending", confirm: "Odbiti narudžbinu?" },
-    { action: "complete", text: "Označi kao završenu", status: "accepted" }
+    { action: "complete", text: "Označi kao završenu", status: "accepted" },
+    {
+        action: "cancel",
+        text: "Otkaži",
+        status: "accepted",
+        confirm: "Otkazati prihvaćenu narudžbinu? Ako je plaćena, novac se vraća kupcu."
+    }
 ];
 
 // role: "buyer" (moje) ili "seller" (primljene)

@@ -43,12 +43,12 @@ export const setBlocked = async (req, res) => {
 
     await User.updateOne({ _id: user._id }, { isBlocked: blocked });
 
-    // Otkazivanje narudžbina na čekanju (plaćene se vraćaju)
+    // Otkazivanje nezavršenih narudžbina (plaćene se vraćaju)
     if (blocked) {
-        const pending = { status: "pending", $or: [{ buyer: user._id }, { seller: user._id }] };
+        const open = { status: { $in: ["pending", "accepted"] }, $or: [{ buyer: user._id }, { seller: user._id }] };
 
-        await Order.updateMany({ ...pending, paymentStatus: "paid" }, { paymentStatus: "refunded" });
-        await Order.updateMany(pending, { status: "cancelled" });
+        await Order.updateMany({ ...open, paymentStatus: "paid" }, { paymentStatus: "refunded" });
+        await Order.updateMany(open, { status: "cancelled" });
     }
 
     res.json({

@@ -211,17 +211,20 @@ export const rejectOrder = async (req, res) => {
     res.json({ message: "Narudžbina je odbijena.", order });
 };
 
+// Kupac otkazuje narudžbinu na čekanju, prodavac prihvaćenu
 export const cancelOrder = async (req, res) => {
     const order = await findOrder(req, res);
     if (!order) return;
 
-    if (!order.buyer.equals(req.user._id)) {
-        fail(res, 403, "Samo kupac može da otkaže narudžbinu.");
+    const isBuyer = order.buyer.equals(req.user._id);
+
+    if (isBuyer && order.status !== "pending") {
+        fail(res, 400, "Otkazati se može samo narudžbina na čekanju.");
         return;
     }
 
-    if (order.status !== "pending") {
-        fail(res, 400, "Otkazati se može samo narudžbina na čekanju.");
+    if (!isBuyer && order.status !== "accepted") {
+        fail(res, 400, "Prodavac može da otkaže samo prihvaćenu narudžbinu.");
         return;
     }
 

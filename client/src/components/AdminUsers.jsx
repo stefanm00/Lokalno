@@ -19,7 +19,7 @@ const AdminUsers = () => {
     const toggleBlock = async (user) => {
         const question = user.isBlocked
             ? `Odblokirati korisnika ${user.name}?`
-            : `Blokirati korisnika ${user.name}? Njegovi oglasi će biti sakriveni, a narudžbine na čekanju otkazane.`;
+            : `Blokirati korisnika ${user.name}? Njegovi oglasi će biti sakriveni, a nezavršene narudžbine otkazane.`;
 
         if (!window.confirm(question)) return;
 
