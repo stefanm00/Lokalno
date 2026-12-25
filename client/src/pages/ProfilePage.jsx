@@ -23,7 +23,7 @@ const ProfilePage = () => {
                 </label>
                 <label>
                     Telefon
-                    <input name="phone" type="tel" defaultValue={user.phone || ""} maxLength={30} />
+                    <input name="phone" type="tel" defaultValue={user.phone || ""} maxLength={30} required />
                 </label>
                 <label>
                     Mesto

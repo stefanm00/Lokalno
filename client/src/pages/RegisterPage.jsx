@@ -26,7 +26,7 @@ const RegisterPage = () => {
                 </label>
                 <label>
                     Telefon
-                    <input name="phone" type="tel" maxLength={30} />
+                    <input name="phone" type="tel" maxLength={30} required />
                 </label>
                 <label>
                     Mesto

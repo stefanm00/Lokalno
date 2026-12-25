@@ -77,7 +77,7 @@ const sellers = [
 
 const others = [
     { name: "Ana Marković", email: "kupac@lokalno.test", phone: "+381 61 555 6677", city: "Beograd" },
-    { name: "Administrator", email: "admin@lokalno.test", city: "Beograd", role: "admin" }
+    { name: "Administrator", email: "admin@lokalno.test", phone: "+381 11 123 4567", city: "Beograd", role: "admin" }
 ];
 
 // Boja slike po kategoriji

@@ -21,10 +21,17 @@ const userSchema = new mongoose.Schema(
             required: [true, "Lozinka je obavezna."],
             select: false // ne vraća se, osim uz .select("+password")
         },
+        // Obavezan, glavni kontakt prodavca
         phone: {
             type: String,
+            required: [true, "Telefon je obavezan."],
             trim: true,
-            maxlength: [30, "Telefon nije ispravan."]
+            maxlength: [30, "Telefon nije ispravan."],
+            // Cifre, +, razmak, /, -, zagrade i bar 6 cifara
+            validate: {
+                validator: (value) => /^\+?[0-9 ()/-]+$/.test(value) && value.replace(/\D/g, "").length >= 6,
+                message: "Telefon nije ispravan."
+            }
         },
         city: {
             type: String,
