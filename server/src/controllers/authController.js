@@ -100,3 +100,33 @@ export const updateMe = async (req, res) => {
 
     res.json({ message: "Podaci su sačuvani.", user: userData(user) });
 };
+
+// Promena lozinke (traži se i stara lozinka)
+export const changePassword = async (req, res) => {
+    const { currentPassword, newPassword } = req.body || {};
+
+    if (typeof currentPassword !== "string" || typeof newPassword !== "string") {
+        res.status(400).json({ message: "Stara i nova lozinka su obavezne." });
+        return;
+    }
+
+    if (newPassword.length < 6) {
+        res.status(400).json({ message: "Nova lozinka mora imati najmanje 6 karaktera." });
+        return;
+    }
+
+    // req.user nema lozinku, zato se čita ponovo
+    const user = await User.findById(req.user._id).select("+password");
+
+    // 400, a ne 401 -> klijent ne odjavljuje korisnika
+    if (!(await bcrypt.compare(currentPassword, user.password))) {
+        res.status(400).json({ message: "Stara lozinka nije tačna." });
+        return;
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    // Proverava se samo lozinka (stari nalozi možda nemaju telefon)
+    await user.save({ validateModifiedOnly: true });
+
+    res.json({ message: "Lozinka je promenjena." });
+};

@@ -1,19 +1,22 @@
 import { useState } from "react";
 
 // Forma sa greškom i zaključanim dugmetom dok se šalje
-const SubmitForm = ({ onSubmit, buttonText, children }) => {
+// resetOnSuccess -> posle uspeha polja se prazne
+const SubmitForm = ({ onSubmit, buttonText, resetOnSuccess = false, children }) => {
     const [error, setError] = useState("");
     const [sending, setSending] = useState(false);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        const formData = new FormData(event.target);
+        const form = event.target;
+        const formData = new FormData(form);
 
         setError("");
         setSending(true);
 
         try {
             await onSubmit(Object.fromEntries(formData), formData);
+            if (resetOnSuccess) form.reset();
         } catch (err) {
             setError(err.message);
         } finally {
