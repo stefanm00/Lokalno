@@ -59,8 +59,23 @@ a {
 
 .account-button {
     display: flex;
+    align-items: center;
     gap: 6px;
     border-color: #fff;
+}
+
+/* Broj narudžbina na čekanju */
+.badge {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: #d9822b;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    line-height: 20px;
+    text-align: center;
 }
 
 .account-name {

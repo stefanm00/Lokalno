@@ -52,6 +52,8 @@ const OrderList = ({ role }) => {
                 ...current,
                 [order._id]: { status: result.order.status, paymentStatus: result.order.paymentStatus }
             }));
+            // Meni osvežava broj na čekanju
+            window.dispatchEvent(new Event("orders-changed"));
         } catch (err) {
             setActionError(err.message);
         }

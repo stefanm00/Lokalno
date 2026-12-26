@@ -152,6 +152,12 @@ export const getReceivedOrders = async (req, res) => {
     res.json({ orders });
 };
 
+// Broj primljenih narudžbina na čekanju (za meni)
+export const getPendingCount = async (req, res) => {
+    const count = await Order.countDocuments({ seller: req.user._id, status: "pending" });
+    res.json({ count });
+};
+
 // Narudžbinu vide samo kupac i prodavac
 const findOrder = async (req, res) => {
     const order = await Order.findById(req.params.id);

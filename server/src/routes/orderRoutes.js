@@ -3,6 +3,7 @@ import {
     createOrders,
     getMyOrders,
     getReceivedOrders,
+    getPendingCount,
     acceptOrder,
     rejectOrder,
     cancelOrder,
@@ -18,6 +19,7 @@ router.use(protect);
 router.post("/", createOrders);
 router.get("/mine", getMyOrders); // kupac
 router.get("/received", getReceivedOrders); // prodavac
+router.get("/received/count", getPendingCount); // broj na čekanju
 
 router.put("/:id/accept", acceptOrder);
 router.put("/:id/reject", rejectOrder);
