@@ -9,13 +9,14 @@ body {
     color: #222;
 }
 
-/* Slika iza celog sajta, stoji u mestu dok se stranica skroluje */
+/* Slika iza celog sajta, stoji u mestu dok se stranica skroluje. Filter joj ublažava boje */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     background: url("./assets/pozadina.jpg") center / cover no-repeat;
+    filter: saturate(0.7) contrast(0.8) brightness(1.15);
 }
 
 /* Sadržaj ide do dna ekrana i kad je stranica kratka */
@@ -41,12 +42,15 @@ main.container {
     width: 100%;
     max-width: 1032px;
     padding: 8px 32px 24px;
-    background: rgba(246, 247, 244, 0.95);
+    background: rgba(246, 247, 244, 0.88);
 }
 
 .navbar {
-    background: #2f6b2f;
+    background: rgba(47, 107, 47, 0.85);
     padding: 14px 0;
+    font-family: "Nunito Variable", system-ui, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
 }
 
 .navbar .container {
@@ -118,6 +122,7 @@ main.container {
     z-index: 1100;
     width: 220px;
     padding: 8px;
+    font-size: 1rem;
     background: #fff;
     border: 1px solid #e0e4dc;
     border-radius: 8px;
@@ -128,7 +133,7 @@ main.container {
     margin: 8px 0 0;
     padding: 8px 10px 4px;
     border-top: 1px solid #e0e4dc;
-    color: #666;
+    color: #555;
     font-size: 0.85rem;
 }
 
@@ -201,7 +206,7 @@ main.container {
 
 .logo {
     color: #fff;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     font-weight: bold;
     text-decoration: none;
 }
@@ -320,7 +325,7 @@ button.secondary {
 }
 
 .card-body .card-category {
-    color: #666;
+    color: #555;
     font-size: 0.85rem;
 }
 
@@ -330,7 +335,7 @@ button.secondary {
 }
 
 .muted {
-    color: #666;
+    color: #555;
 }
 
 .error {
@@ -553,7 +558,7 @@ button.secondary {
     }
 
     .navbar nav {
-        gap: 10px;
+        gap: 8px;
         font-size: 0.95rem;
     }
 
