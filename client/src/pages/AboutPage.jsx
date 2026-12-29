@@ -22,14 +22,14 @@ const AboutPage = () => {
                 <li>Registrujte se da biste čuvali oglase, ocenjivali prodavce i videli njihov kontakt.</li>
                 <li>Dodajte proizvode u korpu. Ako su od više prodavaca, svaki dobija zasebnu narudžbinu.</li>
                 <li>Izaberite lično preuzimanje ili dostavu. Online plaćanje je moguće samo uz dostavu, ako ga prodavac nudi.</li>
-                <li>Stanje narudžbine pratite na stranici Narudžbine; dok čeka na odgovor, možete je otkazati.</li>
+                <li>Stanje narudžbine pratite na stranici Moje narudžbine; dok čeka na odgovor, možete je otkazati.</li>
             </ol>
 
             <h3>Prodaja</h3>
             <ol>
                 <li>Svaki registrovan korisnik može i da prodaje. Oglas dodajete na stranici Moji oglasi.</li>
                 <li>Unesite naziv, cenu, sliku, mesto i lokaciju na mapi, i označite da li nudite dostavu i online plaćanje.</li>
-                <li>Pristigle narudžbine prihvatate ili odbijate na stranici Primljene, a posle isporuke ih označavate kao završene. Prihvaćenu narudžbinu možete i da otkažete ako ne možete da je isporučite.</li>
+                <li>Pristigle narudžbine prihvatate ili odbijate na stranici Primljene narudžbine, a posle isporuke ih označavate kao završene. Prihvaćenu narudžbinu možete i da otkažete ako ne možete da je isporučite.</li>
             </ol>
         </>
     );
