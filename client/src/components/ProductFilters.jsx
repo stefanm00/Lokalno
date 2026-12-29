@@ -42,7 +42,7 @@ const ProductFilters = () => {
                 ))}
             </select>
             <button type="submit">Pretraži</button>
-            <button type="button" className="secondary" onClick={() => setSearchParams({})}>
+            <button type="reset" className="secondary" onClick={() => setSearchParams({})}>
                 Poništi
             </button>
         </form>
