@@ -9,6 +9,22 @@ body {
     color: #222;
 }
 
+/* Slika iza celog sajta, stoji u mestu dok se stranica skroluje */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("./assets/pozadina.jpg") center / cover no-repeat;
+}
+
+/* Sadržaj ide do dna ekrana i kad je stranica kratka */
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
 a {
     color: #2f6b2f;
 }
@@ -17,6 +33,15 @@ a {
     max-width: 1000px;
     margin: 0 auto;
     padding: 0 16px;
+}
+
+/* Svetla podloga, da tekst bude čitljiv preko slike */
+main.container {
+    flex: 1;
+    width: 100%;
+    max-width: 1032px;
+    padding: 8px 32px 24px;
+    background: rgba(246, 247, 244, 0.95);
 }
 
 .navbar {
@@ -513,6 +538,10 @@ button.secondary {
 
 /* Telefon: nalog pored logoa, linkovi u drugom redu */
 @media (max-width: 640px) {
+    main.container {
+        padding: 8px 16px 24px;
+    }
+
     .navbar .container {
         position: relative;
     }
