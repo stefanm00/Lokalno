@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { phoneValidator } from "../utils/phone.js";
 
 const userSchema = new mongoose.Schema(
     {
@@ -27,11 +28,7 @@ const userSchema = new mongoose.Schema(
             required: [true, "Telefon je obavezan."],
             trim: true,
             maxlength: [30, "Telefon nije ispravan."],
-            // Cifre, +, razmak, /, -, zagrade i bar 6 cifara
-            validate: {
-                validator: (value) => /^\+?[0-9 ()/-]+$/.test(value) && value.replace(/\D/g, "").length >= 6,
-                message: "Telefon nije ispravan."
-            }
+            validate: phoneValidator
         },
         city: {
             type: String,

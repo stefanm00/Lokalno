@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { phoneValidator } from "../utils/phone.js";
 
 export const STATUSES = ["pending", "accepted", "rejected", "cancelled", "completed"];
 
@@ -67,7 +68,8 @@ const orderSchema = new mongoose.Schema(
             type: String,
             required: [true, "Telefon je obavezan."],
             trim: true,
-            maxlength: [30, "Telefon nije ispravan."]
+            maxlength: [30, "Telefon nije ispravan."],
+            validate: phoneValidator
         },
         note: {
             type: String,

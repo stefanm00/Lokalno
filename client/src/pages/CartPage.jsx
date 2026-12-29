@@ -178,7 +178,7 @@ const CartPage = () => {
                 </label>
                 <label>
                     Telefon
-                    <input name="phone" maxLength={30} defaultValue={user.phone} required />
+                    <input name="phone" type="tel" maxLength={30} defaultValue={user.phone} required />
                 </label>
                 <label>
                     Napomena (nije obavezno)
