@@ -81,6 +81,35 @@ main.container {
     border-bottom-color: #fff;
 }
 
+.footer {
+    padding: 10px 0;
+    background: rgba(47, 107, 47, 0.85);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-info {
+    display: flex;
+}
+
+/* Tanka linija između naziva i autora */
+.footer-info span {
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.footer a {
+    color: #fff;
+}
+
 .account {
     position: relative;
 }
@@ -257,6 +286,20 @@ button {
 button.secondary {
     background: #fff;
     color: #2f6b2f;
+}
+
+/* Dok se forma šalje */
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Polje u koje se kuca */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2f6b2f;
+    outline: 1px solid #2f6b2f;
 }
 
 .map {
@@ -543,6 +586,26 @@ button.secondary {
     color: #2f6b2f;
 }
 
+/* Prelazak mišem: zelena dugmad potamne, bela postanu svetlozelena */
+button,
+.button,
+.contact a,
+.categories a {
+    transition: background 0.15s;
+}
+
+button:hover,
+.button:hover {
+    background: #245424;
+}
+
+button.secondary:hover,
+.button.secondary:hover,
+.contact a:hover,
+.categories a:hover {
+    background: #e8ece4;
+}
+
 .hero {
     margin: 24px 0;
     padding: 32px 24px;
@@ -610,6 +673,17 @@ button.secondary {
     .navbar nav {
         gap: 8px;
         font-size: 0.95rem;
+    }
+
+    /* Autor ispod naziva */
+    .footer-info {
+        flex-direction: column;
+    }
+
+    .footer-info span {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
     }
 
     .cart-item label {

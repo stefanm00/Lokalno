@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router";
+import Footer from "./components/Footer.jsx";
 import Navbar from "./components/Navbar.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -46,6 +47,7 @@ const App = () => {
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>
+            <Footer />
         </>
     );
 };
