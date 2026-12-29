@@ -4,7 +4,7 @@
 
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    font-family: "Nunito Variable", system-ui, sans-serif;
     background: #f6f7f4;
     color: #222;
 }
@@ -48,7 +48,6 @@ main.container {
 .navbar {
     background: rgba(47, 107, 47, 0.85);
     padding: 14px 0;
-    font-family: "Nunito Variable", system-ui, sans-serif;
     font-size: 1.125rem;
     font-weight: 600;
 }
@@ -266,6 +265,11 @@ button.secondary {
     border-radius: 8px;
 }
 
+/* Leaflet inače koristi svoj font */
+.map.leaflet-container {
+    font-family: inherit;
+}
+
 .seller {
     border-top: 1px solid #e0e4dc;
     margin-top: 16px;
@@ -279,7 +283,18 @@ button.secondary {
 }
 
 .contact {
+    gap: 8px;
     margin-top: 12px;
+}
+
+/* Kontakt kao mala dugmad */
+.contact a {
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid #c9cfc4;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
 }
 
 .grid {
@@ -369,6 +384,31 @@ button.secondary {
     border-radius: 8px;
 }
 
+.details h1 {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.details .price {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+}
+
+/* Korpa i čuvanje u istom redu, link ka korpi je poslednji */
+.buy {
+    align-items: center;
+}
+
+.buy a {
+    order: 1;
+}
+
+.buy .error {
+    order: 2;
+    flex-basis: 100%;
+    margin: 0;
+}
+
 .cart-item {
     display: flex;
     flex-wrap: wrap;
@@ -405,6 +445,16 @@ button.secondary {
 
 .cart-item input {
     width: 100px;
+}
+
+/* Iste širine, da količine i iznosi stoje jedni ispod drugih */
+.cart-item label {
+    min-width: 150px;
+}
+
+.cart-item .price {
+    min-width: 110px;
+    text-align: right;
 }
 
 .order {
@@ -560,6 +610,16 @@ button.secondary {
     .navbar nav {
         gap: 8px;
         font-size: 0.95rem;
+    }
+
+    .cart-item label {
+        width: 110px;
+        min-width: 0;
+    }
+
+    .cart-item .price {
+        min-width: 0;
+        margin-left: auto;
     }
 
     .filters input,

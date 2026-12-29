@@ -7,12 +7,12 @@ const AddToCartButton = ({ product }) => {
     const inCart = items.find((item) => item.product._id === product._id);
 
     return (
-        <div className="row">
+        <>
             <button type="button" onClick={() => addItem(product)}>
                 {inCart ? "Dodaj još" : "Dodaj u korpu"}
             </button>
             {inCart && <Link to="/korpa">U korpi: {formatQuantity(inCart.quantity, product.unit)}</Link>}
-        </div>
+        </>
     );
 };
 

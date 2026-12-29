@@ -24,7 +24,7 @@ const SaveButton = ({ productId }) => {
 
     return (
         <>
-            <button type="button" className={saved ? "secondary" : ""} onClick={toggle}>
+            <button type="button" className="secondary" onClick={toggle}>
                 {saved ? "Ukloni iz sačuvanih" : "Sačuvaj oglas"}
             </button>
             {error && <p className="error">{error}</p>}

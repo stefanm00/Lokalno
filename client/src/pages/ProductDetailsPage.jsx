@@ -33,10 +33,10 @@ const ProductDetailsPage = () => {
                     <p>Online plaćanje: {product.offersOnlinePayment ? "da" : "ne"}</p>
 
                     {user && product.seller && user.id !== product.seller._id && (
-                        <>
+                        <div className="row buy">
                             <AddToCartButton key={`cart-${product._id}`} product={product} />
                             <SaveButton key={product._id} productId={product._id} />
-                        </>
+                        </div>
                     )}
                     {product.seller && <SellerBox key={product.seller._id} seller={product.seller} />}
                 </div>
