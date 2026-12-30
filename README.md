@@ -36,7 +36,7 @@ Aplikacija se otvara na http://localhost:5173.
 
 ## Probni podaci
 
-Komanda `npm run seed` (iz foldera `server`) ubacuje nekoliko prodavaca sa oglasima, jednog kupca i administratora. Lozinka za sve je `lozinka123`, a za prijavu mogu da se koriste na primer:
+Komanda `npm run seed` (iz foldera `server`) ubacuje nekoliko prodavaca sa oglasima, jednog kupca i administratora. Lozinka za sve je `lozinka123`, a za prijavu mogu da se koriste npr:
 
 - kupac@lokalno.test
 - milica@lokalno.test (prodavac)

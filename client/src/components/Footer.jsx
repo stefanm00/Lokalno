@@ -8,7 +8,7 @@ const Footer = () => {
                     <strong>Lokalno aplikacija</strong>
                     <span>Stefan Malic IM 164/2019</span>
                 </div>
-                <Link to="/o-sajtu">O sajtu</Link>
+                <Link to="/o-sajtu" onClick={() => window.scrollTo(0, 0)}>O sajtu</Link>
             </div>
         </footer>
     );

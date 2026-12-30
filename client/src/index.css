@@ -480,18 +480,15 @@ textarea:focus {
     margin: 4px 0;
 }
 
-.cart-item label {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
 .cart-item input {
     width: 100px;
 }
 
 /* Iste širine, da količine i iznosi stoje jedni ispod drugih */
 .cart-item label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     min-width: 150px;
 }
 

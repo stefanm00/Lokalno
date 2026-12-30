@@ -9,8 +9,8 @@ const ProtectedRoute = ({ admin = false, children }) => {
     if (loading) return <p>Učitavanje...</p>;
 
     if (!user) {
-        // Posle prijave se vraća na ovu stranicu
-        return <Navigate to="/prijava" replace state={{ from: location.pathname }} />;
+        // Posle prijave se vraća na ovu stranicu (osim na admin)
+        return <Navigate to="/prijava" replace state={admin ? null : { from: location.pathname }} />;
     }
 
     // Ulogu proverava i server
